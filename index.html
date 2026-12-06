@@ -1,0 +1,630 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost in Transformation</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Why a spare transformer can sit in a yard while a town waits for one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f1626; --panel:#121a2a; --ink:#ece8df; --muted:#9a968d; --faint:#5d5a55; --line:#2a3242;
+  --amber:#d9902f; --amber-hi:#f2b134; --amber-dim:#7a5425; --grey:#5f6878; --cell-dark:#1f2738;
+  --serif:"Newsreader",Georgia,serif; --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--navy);color:var(--ink)}
+body{font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--amber-hi)}
+.ccard a{color:inherit;text-decoration:underline;text-decoration-color:rgba(217,144,47,.65);text-decoration-thickness:1px;text-underline-offset:3px}
+.ccard a:hover{color:var(--amber-hi);text-decoration-color:var(--amber-hi)}
+
+/* cinema: sticky stage + scrolling groups of cards */
+#cinema{position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--navy);z-index:0}
+#box{position:absolute}
+.layer{position:absolute;inset:0;width:100%;height:100%;opacity:0;will-change:opacity,transform}
+.layer img{width:100%;height:100%;display:block}
+.ripple{clip-path:inset(58% 0 0 0);filter:url(#rippleFx)}
+.dim{background:#070b14}
+#glow{position:absolute;width:16%;aspect-ratio:1;left:54%;top:22.3%;mix-blend-mode:screen;pointer-events:none}
+#glowIn{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,190,110,.55) 0%,rgba(217,144,47,.18) 35%,transparent 70%);animation:flicker 3.7s infinite steps(1,end)}
+@keyframes flicker{0%{opacity:.85}7%{opacity:.7}9%{opacity:.88}31%{opacity:.8}33%{opacity:.62}34%{opacity:.86}58%{opacity:.82}71%{opacity:.75}73%{opacity:.9}100%{opacity:.85}}
+#black{position:absolute;inset:0;background:#05070c;opacity:0;pointer-events:none}
+#mask{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,var(--navy) 0%,rgba(15,22,38,.92) 22%,rgba(15,22,38,.35) 42%,rgba(15,22,38,0) 58%),
+             linear-gradient(180deg,var(--navy) 0%,rgba(15,22,38,0) 14%,rgba(15,22,38,0) 86%,var(--navy) 100%)}
+#map{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#steps{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.grp{position:relative}
+.col{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:0 0 0 6vw}
+.col.single{display:grid;justify-content:start;align-content:center;align-items:center;justify-items:start}
+.col.single>.rv{grid-area:1/1}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.rv.in{opacity:1;transform:none;pointer-events:auto}
+.rv.in.past{opacity:.6}
+.parts:not(.single)>.rv:not(.in){display:none}
+.parts:not(.single)>.rv.in{animation:partIn .45s ease}
+@keyframes partIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.col.top{justify-content:flex-start;padding-top:14vh}
+.keep.hide{display:none}
+.parts.single{display:grid}
+.parts.single>.rv{grid-area:1/1}
+.parts>.rv+.rv{margin-top:.7em}
+.parts.single>.rv+.rv{margin-top:0}
+.ccard{pointer-events:auto;max-width:460px;padding:22px 26px;border-radius:10px;background:rgba(12,17,28,.8);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.ccard.wide{max-width:560px}
+.ccard.table{max-width:880px;max-height:calc(100vh - 32px);max-height:calc(100svh - 32px);overflow-y:auto}
+.ccard p{margin:0 0 .7em}
+.ccard p:last-child{margin-bottom:0}
+.sec{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:.6em}
+.tag{display:inline-block;margin-left:10px;padding:1px 7px;border:1px solid var(--amber-dim);border-radius:3px;color:var(--muted);letter-spacing:.1em}
+.hero .ccard{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;max-width:640px;padding:0;opacity:0;transform:translateY(16px);transition:opacity 1.1s ease,transform 1.1s ease}
+.hero .ccard.on{opacity:1;transform:none}
+.byline{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,92px);line-height:.98;margin:.25em 0 .25em;letter-spacing:-.02em}
+.dek{font-family:var(--serif);font-size:clamp(20px,2.2vw,26px);line-height:1.3;color:#d7d2c6;margin:0}
+.hint{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#cfcac0;text-align:center;transition:opacity .8s ease;pointer-events:none}
+.hint i{display:block;width:9px;height:9px;margin:10px auto 0;border-right:1px solid var(--amber);border-bottom:1px solid var(--amber);transform:rotate(45deg);animation:nudge 1.8s ease-in-out infinite}
+.hint.off{opacity:0}
+@keyframes nudge{0%,100%{translate:0 0}50%{translate:0 5px}}
+.close p{font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);line-height:1.25}
+
+/* charts: amber + grey, labels on the marks */
+.fig{margin-top:16px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.fig .ttl{color:var(--ink);font-size:12px;margin-bottom:8px}
+.cap{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:8px;line-height:1.45}
+.cap a{color:var(--muted)}
+.stackbar{display:flex;height:34px;border-radius:2px;overflow:hidden}
+.stackbar div{display:flex;align-items:center;padding:0 8px;white-space:nowrap;font-size:11.5px}
+.seg-amber{background:var(--amber);color:#1a1206}
+.seg-grey{background:var(--grey);color:#eef0f4}
+.rrow{display:grid;grid-template-columns:minmax(120px,42%) 1fr;gap:10px;align-items:center;margin:7px 0}
+.rtrack{position:relative;height:16px;background:#1a2232;border-radius:2px}
+.rfill{position:absolute;top:0;bottom:0;background:var(--amber);border-radius:2px}
+.rfill.grey{background:var(--grey)}
+.rfill span{position:absolute;left:100%;margin-left:6px;top:0;line-height:16px;color:var(--ink);white-space:nowrap}
+.rfill.upto span{left:auto;right:6px;margin:0;color:#1a1206}
+.raxis{display:flex;justify-content:space-between;margin-left:calc(42% + 10px);color:var(--faint);font-size:10px;margin-top:2px}
+.hbar{height:30px;border-radius:2px;display:flex;align-items:center;padding:0 10px;margin:8px 0;white-space:nowrap;font-size:12px}
+.tl{position:relative;height:92px;margin:6px 6px 0}
+.tl .line{position:absolute;left:0;right:0;top:46px;height:1px;background:var(--grey)}
+.tl .span{position:absolute;top:44px;height:5px;background:var(--amber);border-radius:2px}
+.tl .pt{position:absolute;top:41px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:var(--amber)}
+.tl .pt.grey{background:var(--grey)}
+.tl .lab{position:absolute;font-size:10.5px;line-height:1.25;color:var(--ink);white-space:nowrap;transform:translateX(-50%)}
+.tl .lab.up{top:2px} .tl .lab.dn{top:58px}
+.tl .lab small{display:block;color:var(--muted)}
+.legend{margin-top:14px;font-family:var(--mono);font-size:12px}
+.legend div{display:flex;align-items:center;gap:9px;margin:5px 0;color:var(--muted);transition:color .4s ease,opacity .4s ease}
+.legend b{display:inline-block;width:10px;height:10px;transform:rotate(45deg);flex:none}
+.legend .n b{background:#8f97a6} .legend .s b{background:#a8742e} .legend .f b{background:var(--amber-hi)}
+.legend div.hi{color:var(--ink)} .legend .f.hi{color:var(--amber-hi)}
+.legend div.lo{opacity:.45}
+.counter{font-family:var(--mono);font-size:clamp(22px,2.6vw,30px);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:16px;background:rgba(7,11,20,.6)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.chain .node{font-family:var(--mono);font-size:13px;border:1px solid var(--amber-dim);border-radius:6px;padding:8px 10px;color:var(--ink);background:rgba(7,11,20,.6);white-space:nowrap}
+.chain .node.last{border-color:var(--amber);color:var(--amber-hi)}
+.chain .arr{color:var(--amber);font-family:var(--mono)}
+.est{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:10px}
+.who{width:100%;border-collapse:collapse;font-size:11px;margin-top:12px;font-family:var(--mono)}
+.who th{font-weight:400;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;vertical-align:bottom;padding:4px 6px 6px 0;border-bottom:1px solid var(--line)}
+.who th.gap{color:var(--amber)}
+.who td{vertical-align:top;padding:4px 8px 4px 0;border-bottom:1px solid var(--line);color:#cfd3db;line-height:1.35}
+.who td.firm{color:var(--ink);width:21%}
+.who td.on{color:var(--ink)}
+.who td.on::before{content:"";display:inline-block;width:7px;height:7px;background:var(--amber);transform:rotate(45deg);margin-right:6px;vertical-align:1px}
+.who td.empty{border-left:1px dashed var(--amber-dim);min-width:56px}
+.tablewrap{overflow-x:auto}
+
+/* end notes */
+.end{position:relative;z-index:2;background:var(--navy);border-top:1px solid var(--line);padding:10vh 6vw 8vh}
+.end>*{max-width:980px}
+.end h2{font-family:var(--serif);font-weight:400;font-size:40px;margin:0 0 .4em}
+.end h3{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:2.4em 0 .8em}
+.end ul{padding-left:1.1em;color:#cfcac0;font-size:15px}
+.end li{margin:.5em 0}
+.end p{color:#cfcac0;font-size:15px}
+
+@media (max-width:860px){
+  body{font-size:16px}
+  #mask{background:linear-gradient(180deg,var(--navy) 0%,rgba(15,22,38,0) 12%,rgba(15,22,38,0) 50%,rgba(15,22,38,.9) 78%,var(--navy) 100%)}
+  .col{justify-content:flex-end;padding:0 12px 7vh}
+  .col.single{justify-content:stretch;align-content:end;align-items:end;justify-items:stretch}
+  .ccard,.ccard.wide,.ccard.table{max-width:none;width:100%;padding:16px 16px;background:rgba(12,17,28,.9)}
+  .ccard.table{max-height:calc(100svh - 7vh - 24px)}
+  .hero .ccard{padding:0 4px}
+  .hint{bottom:3vh}
+  .rrow{grid-template-columns:minmax(96px,40%) 1fr}
+  .raxis{margin-left:calc(40% + 10px)}
+  .who{font-size:9.5px}
+  .who th{font-size:8.5px;letter-spacing:0}
+  .who td.empty{min-width:34px}
+  .who td.on::before{width:5px;height:5px;margin-right:4px}
+  .end{padding:8vh 16px 6vh}
+}
+@media (prefers-reduced-motion:reduce){ #glowIn{animation:none;opacity:.8} .ripple{display:none} .rv,.hero .ccard{transition:none} .hint i{animation:none} }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rippleFx" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.06" numOctaves="1" seed="3">
+      <animate attributeName="baseFrequency" dur="9s" values="0.004 0.06;0.005 0.075;0.004 0.06" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div id="cinema">
+  <div id="stage" aria-hidden="true">
+    <div id="box">
+      <div class="layer" id="a_plate"><img src="img/a_plate.webp" alt=""></div>
+      <div class="layer ripple" id="a_plate_r"><img src="img/a_plate.webp" alt=""></div>
+      <div class="layer" id="a_plate_off"><img src="img/a_plate_off.webp" alt=""></div>
+      <div class="layer" id="a_fence"><img src="img/a_fence.webp" alt=""></div>
+      <div class="layer" id="b"><img src="img/b.webp" alt=""></div>
+      <div class="layer" id="b_gap"><img src="img/b_gap.webp" alt=""></div>
+      <div class="layer" id="c_0400"><img src="img/c_0400.webp" alt=""></div>
+      <div class="layer" id="c_0530"><img src="img/c_0530.webp" alt=""></div>
+      <div class="layer" id="c_0700"><img src="img/c_0700.webp" alt=""></div>
+      <div class="layer" id="c_0700tag"><img src="img/c_0700tag.webp" alt=""></div>
+      <div class="layer ripple" id="c_r"><img id="c_r_img" src="img/c_0400.webp" alt=""></div>
+      <div class="layer dim" id="dim"></div>
+      <div id="glow"><div id="glowIn"></div></div>
+    </div>
+    <div id="black"></div>
+    <div id="mask"></div>
+    <canvas id="map"></canvas>
+  </div>
+
+  <div id="steps">
+    <section class="grp hero"><div class="col">
+      <div class="ccard" id="title">
+        <div class="byline">Yarkın Kaya Ölmez · December 2026</div>
+        <h1>Lost in Transformation</h1>
+        <p class="dek">Why a spare transformer can sit in a yard while a town waits for one.</p>
+      </div>
+      <div class="hint" id="hint">Scroll down<i></i></div>
+    </div></section>
+
+    <section class="grp"><div class="col">
+      <div class="ccard rv">
+        <div class="sec">The pause</div>
+        <p>April 2024. <a href="https://www.giga.de/news/waermepumpen-kollaps-so-geht-es-nach-der-strom-notbremse-weiter/" target="_blank" rel="noopener">Oranienburg</a>, north of Berlin, stops approving new household grid connections.</p>
+        <p>New homes, new businesses, heat pumps and electric cars had outgrown what the local substation could supply.</p>
+        <p>The pause lasts about three weeks. A stopgap reopens the gate.</p>
+      </div>
+    </div></section>
+
+    <section class="grp"><div class="col">
+      <div class="ccard wide rv">
+        <div class="sec">The fix takes years</div>
+        <p>The real fix is a new substation, stepping 110 kV down to 20 kV.</p>
+        <p>The utility could not find a maker close to home that met its specification and delivery time. The two transformers <a href="https://www.zfk.de/energie/strom/trafos-nadeloehr-netzausbau-stadtwerke-stromnetz-beschaffung" target="_blank" rel="noopener">come from Ljubljana</a>.</p>
+        <p>It <a href="https://www.zfk.de/strom/oranienburg-umspannwerk-baustart-lieferschwierigkeiten" target="_blank" rel="noopener">opens at the end of 2027</a> at the earliest, nearly four years after the pause.</p>
+        <div class="fig" role="img" aria-label="Timeline: April 2024 pause, May 2024 stopgap, March 2026 groundwork, end 2027 or early 2028 opening">
+          <div class="tl" id="timeline"></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="grp"><div class="col">
+      <div class="ccard wide rv">
+        <div class="sec">The wait</div>
+        <p>In Germany, about 270 GW of wind, solar and batteries <a href="https://www.duh.de/presse/pressemitteilungen/pressemitteilung/verzoegerungen-beim-netzanschluss-blockieren-in-deutschland-investitionen-von-ueber-45-milliarden-euro/" target="_blank" rel="noopener">have asked for a grid connection</a> and are waiting. Not all will be built, and hardware is one hold-up among several, next to permits and staff.</p>
+        <div class="fig" role="img" aria-label="Connection requests: 140 GW renewables and 130 GW batteries">
+          <div class="ttl">connection requests</div>
+          <div class="stackbar"><div class="seg-amber" style="width:51.85%">Renewables 140 GW</div><div class="seg-grey" style="width:48.15%">Batteries 130 GW</div></div>
+        </div>
+      </div>
+      <div class="ccard wide rv">
+        <div class="sec">The wait</div>
+        <p>A medium-voltage transformer takes 6 to 12 months to arrive. A high-voltage one takes 18 to 36 months, sometimes four years.</p>
+        <p>Some grid components take up to six years, <a href="https://www.ingenieur.de/rekord-netzausbau-bei-tennet-die-energiewende-scheitert-nicht-am-geld-9c80fa98-c11c-4ea9-a289-3f6a34d5f8dc/" target="_blank" rel="noopener">one trade report says</a>.</p>
+        <div class="fig" role="img" aria-label="Lead times in months: Siemens Energy MV 6 to 12; Siemens Energy HV 18 to 36; Hitachi Energy power transformers 12 to 24; BKW up to 48">
+          <div class="rrow"><div>Siemens Energy, MV</div><div class="rtrack"><div class="rfill" style="left:12.5%;width:12.5%"><span>6–12 mo</span></div></div></div>
+          <div class="rrow"><div>Siemens Energy, HV</div><div class="rtrack"><div class="rfill" style="left:37.5%;width:37.5%"><span>18–36 mo</span></div></div></div>
+          <div class="rrow"><div>Hitachi Energy, power transformers</div><div class="rtrack"><div class="rfill" style="left:25%;width:25%"><span>12–24 mo</span></div></div></div>
+          <div class="rrow"><div>BKW</div><div class="rtrack"><div class="rfill grey upto" style="left:0;width:100%"><span>up to 48 mo</span></div></div></div>
+          <div class="raxis"><span>0</span><span>12</span><span>24</span><span>36</span><span>48 months</span></div>
+        </div>
+        <div class="cap">All four bars: <a href="https://www.zfk.de/energie/strom/trafos-nadeloehr-netzausbau-stadtwerke-stromnetz-beschaffung" target="_blank" rel="noopener">ZfK, 22 Jun 2026</a>.</div>
+      </div>
+      <div class="ccard wide rv">
+        <div class="sec">The wait</div>
+        <p>In Europe and North America, buyers <a href="https://www.mckinsey.com/industries/electric-power-and-natural-gas/our-insights/the-transformer-supercycle-why-demand-is-outrunning-supply" target="_blank" rel="noopener">wanted 914 GVA of power transformers</a> in 2025. Factories supplied 566.</p>
+        <div class="fig" role="img" aria-label="Power transformers 2025: demand 914 GVA, supply 566 GVA">
+          <div class="hbar seg-grey" style="width:100%">Demand 914 GVA</div>
+          <div class="hbar seg-amber" style="width:61.93%">Supply 566 GVA</div>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="grp" id="kind"><div class="col">
+      <div class="ccard wide">
+        <div class="sec">One of a kind</div>
+        <div class="parts">
+          <div class="rv">
+            <p><a href="https://www.siemens-energy.com/global/en/offerings/power-transmission/portfolio/transformers/power-transformers.html" target="_blank" rel="noopener">Siemens Energy says</a> almost all its power transformers, from 20 MVA to well above 1,000 MVA, are tailor-made.</p>
+            <p>So what do buyers ask for? Their public tenders show it.</p>
+          </div>
+          <div class="rv">
+            <p>Since 2023, German buyers have published about 380 transformer tenders on <a href="https://ted.europa.eu/en/" target="_blank" rel="noopener">the EU's tender portal</a>.</p>
+            <p>About half say nothing about the unit in the notice itself.</p>
+          </div>
+          <div class="rv">
+            <p>Only 10 state even the four basics needed to judge a swap: power, voltages, vector group and impedance.</p>
+          </div>
+        </div>
+        <div class="keep" id="legendWrap">
+          <div class="legend" id="legend" role="img" aria-label="378 tenders: 199 with no spec in the notice, 169 with some spec, 10 with a full spec">
+            <div class="n"><b></b><span>199 · no spec in the notice</span></div>
+            <div class="s"><b></b><span>169 · some spec</span></div>
+            <div class="f"><b></b><span>10 · full spec</span></div>
+          </div>
+          <div class="cap">One diamond per tender, placed by the region the notice names. Notice text only; tender documents not included.</div>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="grp"><div class="col">
+      <div class="ccard rv">
+        <div class="sec">Standard is coming</div>
+        <p>Some buyers already order by standard type.</p>
+        <p><a href="https://ted.europa.eu/en/notice/548959-2023/pdf" target="_blank" rel="noopener">Stedin</a>, a Dutch grid operator, buys power transformers in eight coded types: about 230 units over eight years.</p>
+        <p><a href="https://assets.cdn.netze-bw.de/xytfb1vrn7of/4EeQ0SLzbZJiqffnnEcG5X/0e75d44b648ec43fe99b36a7a9702f84/electricity-grid-services.pdf" target="_blank" rel="noopener">Netze BW</a> offers a standard 110 kV substation design in three sizes: 25, 40 and 63 MVA.</p>
+      </div>
+      <div class="ccard rv">
+        <div class="sec">Standard is coming</div>
+        <p><a href="https://ted.europa.eu/de/notice/289912-2025/pdf" target="_blank" rel="noopener">Bavarian municipal utilities</a> buy up to 140 local-network transformers together.</p>
+        <p>New <a href="https://eur-lex.europa.eu/eli/reg/2024/573/oj" target="_blank" rel="noopener">EU F-gas rules</a> also push medium-voltage switchgear toward new designs from 2026.</p>
+        <p>A standard unit fits more than one site. So a spare could move.</p>
+      </div>
+    </div></section>
+
+    <section class="grp"><div class="col">
+      <div class="ccard rv">
+        <div class="sec">Why now</div>
+        <p>Siemens Energy's new transformer capacity in <a href="https://www.siemens-energy.com/de/de/home/press-releases/siemens-energy-invests--220-million.html" target="_blank" rel="noopener">Nuremberg</a> arrives only in 2028.</p>
+        <p>Germany's <a href="https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Artikel/Service/Gesetzesvorhaben/2026/20260812-entwurf-netzanschlusspaket.html" target="_blank" rel="noopener">draft grid package</a> would move connections from first come, first served to first ready, first served.</p>
+        <p>In the US, <a href="https://dealroom.co/companies/fluxco/" target="_blank" rel="noopener">FluxCo</a>, a marketplace for sourcing transformers, raised $26 million in July 2026.</p>
+      </div>
+    </div></section>
+
+    <section class="grp"><div class="col">
+      <div class="ccard rv">
+        <div class="sec">Stranded in the yard</div>
+        <p>When a project slips, a paid-for transformer can end up in storage.</p>
+      </div>
+      <div class="ccard rv">
+        <div class="sec">Stranded in the yard</div>
+        <p><a href="https://www.zfk.de/energie/strom/trafo-engpass-stadtwerke-netzausbau-freie-technik" target="_blank" rel="noopener">One broker, whose firm matches such units, describes a typical case.</a> A utility orders a local-network station for about 60 new homes with heat pumps. Promised for May, it slips to October, and a stopgap costs money. A few kilometres away, a matching station may sit with a developer whose solar park slipped.</p>
+      </div>
+      <div class="ccard rv">
+        <div class="sec">Stranded in the yard</div>
+        <p>Nobody keeps a central record of these units. Owners avoid public listings, the same broker writes, because a listing reveals a planning mistake and pushes down the price.</p>
+        <div class="counter">Units on record: —</div>
+      </div>
+    </div></section>
+
+    <section class="grp"><div class="col">
+      <div class="ccard wide rv">
+        <div class="sec">What a year is worth</div>
+        <p>One transformer can connect a 50 MW solar park.</p>
+        <p>Connected a year earlier, the park makes about 50 GWh more clean power.</p>
+        <p>That avoids about 34,000 tonnes of CO₂: roughly €12 million of <a href="https://www.umweltbundesamt.de/system/files/medien/384/bilder/dateien/6_Tab_UBA-Empfehlung-Klimakosten_2026-07-06_1.pdf" target="_blank" rel="noopener">climate damage</a>.</p>
+        <div class="chain" role="img" aria-label="1 unit, 50 GWh, 34,000 tonnes of CO2, 12 million euros">
+          <span class="node">1 unit</span><span class="arr">→</span><span class="node">50 GWh</span><span class="arr">→</span><span class="node">34,000 t CO₂</span><span class="arr">→</span><span class="node last">€12M</span>
+        </div>
+        <div class="est">Own estimate. Method in the notes.</div>
+      </div>
+    </div></section>
+
+    <section class="grp"><div class="col">
+      <div class="ccard rv">
+        <div class="sec">Who already does parts of this</div>
+        <p>The pieces exist, but apart.</p>
+        <p>In the US, marketplaces match buyers with new and used units, some with independent inspection reports.</p>
+        <p>In Europe, brokers match waiting buyers with unused units, makers refurbish old units for new uses, rental firms lend mobile substations, and specialists assess condition.</p>
+      </div>
+      <div class="ccard wide table rv">
+        <div class="sec">Who already does parts of this</div>
+        <p>What public sources don't show: anyone who vouches for a stranded unit to a new owner and backs it with a warranty.</p>
+        <div class="tablewrap"><table class="who">
+          <thead><tr><th></th><th>Find a unit</th><th>Inspect / refurbish</th><th>Rent</th><th class="gap">Certify for a new owner with warranty</th></tr></thead>
+          <tbody>
+            <tr><td class="firm"><a href="https://dealroom.co/companies/fluxco/" target="_blank" rel="noopener">FluxCo</a> (US)</td><td class="on">sourcing marketplace, 150+ vetted makers</td><td></td><td></td><td class="empty"></td></tr>
+            <tr><td class="firm"><a href="https://refound-site.pages.dev/" target="_blank" rel="noopener">Refound</a> (US)</td><td class="on">new, used, refurbished</td><td class="on">third-party-verified reports</td><td></td><td class="empty"></td></tr>
+            <tr><td class="firm"><a href="https://app.dealroom.co/companies/equiptra" target="_blank" rel="noopener">Equiptra</a> (US)</td><td class="on">marketplace for surplus grid equipment, incl. high-voltage transformers</td><td></td><td></td><td class="empty"></td></tr>
+            <tr><td class="firm"><a href="https://www.zfk.de/redaktion/wynn-goethling" target="_blank" rel="noopener">Safe G Energy</a> (Germany)</td><td class="on">matches buyers with makers and with owners of uninstalled units</td><td></td><td></td><td class="empty"></td></tr>
+            <tr><td class="firm"><a href="https://futurezone.at/b2b/sparox-wien-energie-startet-plattform-fuer-energie-ersatzteile/400614827" target="_blank" rel="noopener">Sparox</a> (Austria)</td><td class="on">Wien Energie's marketplace for power-plant spare parts (pumps, instruments)</td><td></td><td></td><td class="empty"></td></tr>
+            <tr><td class="firm"><a href="https://www.hitachienergy.com/uk-ie/en/news-and-events/customer-stories/helping-helen-to-drive-finland-energy-transition-with-modernized-transformers" target="_blank" rel="noopener">Hitachi Energy</a> (Finland, for Helen)</td><td></td><td class="on">two 140 MVA units from a coal plant, planned for new use</td><td></td><td class="empty"></td></tr>
+            <tr><td class="firm"><a href="https://transformer-technology.com/siemens-energy-breaks-ground-on-transformer-service-center-in-linz-austria/" target="_blank" rel="noopener">Siemens Energy</a> (Linz service centre)</td><td></td><td class="on">across makers</td><td></td><td class="empty"></td></tr>
+            <tr><td class="firm"><a href="https://transformer-technology.com/zeppelin-rentals-expands-fleet-with-mobile-transformer-acquisition/" target="_blank" rel="noopener">Zeppelin Rentals / BEFRA</a> (Germany)</td><td></td><td></td><td class="on">mobile substations</td><td class="empty"></td></tr>
+            <tr><td class="firm"><a href="https://www.dnv.com/services/power-grids/asset-technology/substation-equipment-assurance/" target="_blank" rel="noopener">DNV</a></td><td></td><td class="on">independent condition assessment</td><td></td><td class="empty"></td></tr>
+          </tbody>
+        </table></div>
+        <div class="cap">Based on public sources, Dec 2026. Firms may offer more than shown.</div>
+      </div>
+    </div></section>
+
+    <section class="grp"><div class="col">
+      <div class="ccard rv">
+        <div class="sec">What could fix it<span class="tag">Opinion</span></div>
+        <p>A confidential registry of stranded units could help, each with a condition certificate: test report, oil analysis, storage history.</p>
+        <p>An insurer could back each unit with a warranty that passes to the new owner.</p>
+        <p>It would start where designs already repeat, such as 110 kV park transformers.</p>
+        <p>The first users could be developers, who often own their substations (<a href="https://press.siemens.com/de/de/pressemitteilung/ahausen-gestaltet-energiewende-neues-umspannwerk-schafft-grundlage-fuer-solarpark" target="_blank" rel="noopener">Enerparc alone runs 37</a>) and usually don't have to run public tenders.</p>
+        <p>Each placement would show which specifications can swap. Over time, that could become a shared reference.</p>
+      </div>
+    </div></section>
+
+    <section class="grp close"><div class="col">
+      <div class="ccard">
+        <div class="parts">
+          <div class="rv"><p>A unit in a yard helps nobody until someone can vouch for it.</p></div>
+          <div class="rv"><p>The fix starts with a record, not a factory.</p></div>
+        </div>
+      </div>
+    </div></section>
+  </div>
+</div>
+
+<section class="end" id="notes">
+  <h2>Notes and sources</h2>
+  <h3>Sources</h3>
+  <ul>
+    <li>Oranienburg: <a href="https://www.giga.de/news/waermepumpen-kollaps-so-geht-es-nach-der-strom-notbremse-weiter/" target="_blank" rel="noopener">giga.de, 30 Apr 2024</a> · <a href="https://www.zfk.de/strom/oranienburg-umspannwerk-baustart-lieferschwierigkeiten" target="_blank" rel="noopener">ZfK, 6 May 2026</a> · <a href="https://www.zfk.de/energie/strom/trafos-nadeloehr-netzausbau-stadtwerke-stromnetz-beschaffung" target="_blank" rel="noopener">ZfK, 22 Jun 2026</a></li>
+    <li>Queue: <a href="https://www.duh.de/presse/pressemitteilungen/pressemitteilung/verzoegerungen-beim-netzanschluss-blockieren-in-deutschland-investitionen-von-ueber-45-milliarden-euro/" target="_blank" rel="noopener">AFRY for Beyond Fossil Fuels, via DUH, Jun 2026</a></li>
+    <li>Lead times: ZfK, 22 Jun 2026 (above; paywalled) · Up to six years: <a href="https://www.ingenieur.de/rekord-netzausbau-bei-tennet-die-energiewende-scheitert-nicht-am-geld-9c80fa98-c11c-4ea9-a289-3f6a34d5f8dc/" target="_blank" rel="noopener">ingenieur.de</a></li>
+    <li>Supply gap: <a href="https://www.mckinsey.com/industries/electric-power-and-natural-gas/our-insights/the-transformer-supercycle-why-demand-is-outrunning-supply" target="_blank" rel="noopener">McKinsey, 18 Sep 2026</a></li>
+    <li>Tailor-made: <a href="https://www.siemens-energy.com/global/en/offerings/power-transmission/portfolio/transformers/power-transformers.html" target="_blank" rel="noopener">Siemens Energy</a></li>
+    <li>Stedin: <a href="https://ted.europa.eu/en/notice/548959-2023/pdf" target="_blank" rel="noopener">TED 548959-2023</a> (lots 1 to 8 together) · <a href="https://assets.cdn.netze-bw.de/xytfb1vrn7of/4EeQ0SLzbZJiqffnnEcG5X/0e75d44b648ec43fe99b36a7a9702f84/electricity-grid-services.pdf" target="_blank" rel="noopener">Netze BW (May 2023)</a> · Bavarian joint purchase: <a href="https://ted.europa.eu/de/notice/289912-2025/pdf" target="_blank" rel="noopener">TED 289912-2025</a> · F-gas: <a href="https://eur-lex.europa.eu/eli/reg/2024/573/oj" target="_blank" rel="noopener">Regulation (EU) 2024/573</a></li>
+    <li>Why now: <a href="https://www.siemens-energy.com/de/de/home/press-releases/siemens-energy-invests--220-million.html" target="_blank" rel="noopener">Siemens Energy, Nuremberg</a> · <a href="https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Artikel/Service/Gesetzesvorhaben/2026/20260812-entwurf-netzanschlusspaket.html" target="_blank" rel="noopener">BMWE, draft grid connection package</a> (a draft; first reading 24 Sep 2026) · <a href="https://dealroom.co/companies/fluxco/" target="_blank" rel="noopener">FluxCo funding (Dealroom)</a> · Developer substations: <a href="https://press.siemens.com/de/de/pressemitteilung/ahausen-gestaltet-energiewende-neues-umspannwerk-schafft-grundlage-fuer-solarpark" target="_blank" rel="noopener">Siemens/Enerparc, 16 Jul 2026</a></li>
+    <li>Stranded stock: <a href="https://www.zfk.de/energie/strom/trafo-engpass-stadtwerke-netzausbau-freie-technik" target="_blank" rel="noopener">ZfK guest article, 27 Oct 2026</a>. Its author, <a href="https://www.zfk.de/redaktion/wynn-goethling" target="_blank" rel="noopener">Wynn Göthling</a>, runs Safe G Energy, which matches such units with buyers.</li>
+    <li>Value: <a href="https://www.umweltbundesamt.de/system/files/medien/384/bilder/dateien/6_Tab_UBA-Empfehlung-Klimakosten_2026-07-06_1.pdf" target="_blank" rel="noopener">UBA climate cost €350/t (2026, in 2025 euros)</a> · <a href="https://www.umweltbundesamt.de/system/files/medien/384/bilder/dateien/4_Abb_Stromsektor-vermied-THG-Emi-EE_2026-05-15.pdf" target="_blank" rel="noopener">UBA avoided emissions, PV 2025</a> · <a href="https://www.umweltbundesamt.de/system/files/medien/384/bilder/dateien/5_Abb_Stromerzeugung-EE-Jahr-2025_2026-05-15.pdf" target="_blank" rel="noopener">UBA generation 2025</a></li>
+    <li>Firms: <a href="https://dealroom.co/companies/fluxco/" target="_blank" rel="noopener">FluxCo</a> · <a href="https://refound-site.pages.dev/" target="_blank" rel="noopener">Refound</a> · <a href="https://app.dealroom.co/companies/equiptra" target="_blank" rel="noopener">Equiptra</a> · <a href="https://www.zfk.de/redaktion/wynn-goethling" target="_blank" rel="noopener">Safe G Energy</a> · <a href="https://futurezone.at/b2b/sparox-wien-energie-startet-plattform-fuer-energie-ersatzteile/400614827" target="_blank" rel="noopener">Sparox</a> (2019, sponsored article) · <a href="https://www.hitachienergy.com/uk-ie/en/news-and-events/customer-stories/helping-helen-to-drive-finland-energy-transition-with-modernized-transformers" target="_blank" rel="noopener">Hitachi Energy/Helen</a> · <a href="https://transformer-technology.com/siemens-energy-breaks-ground-on-transformer-service-center-in-linz-austria/" target="_blank" rel="noopener">Siemens Energy Linz</a> · <a href="https://transformer-technology.com/zeppelin-rentals-expands-fleet-with-mobile-transformer-acquisition/" target="_blank" rel="noopener">Zeppelin/BEFRA</a> · <a href="https://www.dnv.com/services/power-grids/asset-technology/substation-equipment-assurance/" target="_blank" rel="noopener">DNV</a></li>
+  </ul>
+  <h3>Method</h3>
+  <p><b>Tender test:</b> EU tender portal TED (search API), CPV 31170000 and sub-codes, notices published 1 Jan 2023 to 6 Dec 2026, place of performance or buyer in Germany: 632 notices, about 378 tenders after merging awards, corrections and repeats. A free local model (Llama 3.1 8B, temperature 0) recorded which specification fields each notice states. A second AI model (Claude) checked a random sample of 50 against the text: on whether each of the seven specification fields is stated or not, the local model was right in 338 of 350 cases (97%). Its extracted values were less reliable (66% right; it sometimes copied an example from its prompt), so they are not used; only whether a field is present. The same second model checked all 10 full-specification tenders against their text. Notice text only; tender documents were not read. Framework status from TED's own field.</p>
+  <p><b>Map:</b> Simplified map, one diamond per tender, placed by the notice's place-of-performance region. A cluster means many notices name that region, not necessarily many substations there. Positions are approximate: one point per district (its main town), a hand-drawn outline, cells about 22 km across. 341 tenders name a German region; 37 name none (Germany-wide, offshore or abroad) and sit in a row below the map.</p>
+  <p><b>Own estimate (scene 7):</b> one ~50 MW solar park per transformer; about 1,000 full-load hours a year; 0.68 t CO₂ avoided per MWh, derived from UBA's 2025 figures for solar (62.7 Mt over about 91.7 TWh); €350 per tonne.</p>
+  <p><b>Images:</b> generated locally with Z-Image Turbo and edited with FLUX.2 Klein. They show no real place.</p>
+  <p>This is an independent piece. It is not affiliated with any company named. Data as of 6 December 2026.</p>
+</section>
+
+<script src="data/tender_map.js"></script>
+<script>
+(function(){
+const RATIO = 1216 / 832, LX = 0.62, LY = 0.34;   // the amber light sits at 62% / 34% of every aligned image
+const SLOT = [0.628, 0.547];                     // centre of the empty slot in b_gap
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (s, a, b) => clamp((s - a) / (b - a));
+const ease = t => t * t * (3 - 2 * t);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const box = $("box"), stage = $("stage");
+let VH = innerHeight;
+
+/* timeline (scene 2): months from Apr 2024 */
+(function(){
+  const M = 47, x = m => (m / M * 100) + "%";
+  $("timeline").innerHTML = '<div class="line"></div>' +
+    '<div class="span" style="left:' + x(0) + ';width:' + x(1) + '"></div>' +
+    '<div class="span" style="left:' + x(44) + ';width:' + x(3) + ';opacity:.55"></div>' +
+    '<div class="pt" style="left:' + x(0) + '"></div><div class="pt" style="left:' + x(1) + '"></div>' +
+    '<div class="pt grey" style="left:' + x(23) + '"></div><div class="pt" style="left:' + x(45.5) + '"></div>' +
+    '<div class="lab up" style="left:' + x(0) + ';transform:none">Apr 2024<small>pause</small></div>' +
+    '<div class="lab dn" style="left:' + x(1) + ';transform:none">May 2024<small>stopgap</small></div>' +
+    '<div class="lab up" style="left:' + x(23) + '">Mar 2026<small>groundwork</small></div>' +
+    '<div class="lab dn" style="left:' + x(45.5) + ';transform:translateX(-100%)">end 2027 / early 2028<small>opening</small></div>';
+})();
+
+/* groups: each .rv inside a group is one scroll beat; cards stack in one column (or swap, if they do not fit) */
+const groups = [...document.querySelectorAll("#steps .grp")].map(el => {
+  const col = el.querySelector(".col"), parts = el.querySelector(".parts");
+  const items = [...el.querySelectorAll(".rv")];
+  return { el, col, parts, items, n: Math.max(1, items.length), b0: 0, top: 0, single: false };
+});
+let beats = [];
+function layoutGroups(){
+  VH = stage.clientHeight || innerHeight;
+  const mobile = innerWidth <= 860;
+  beats = []; let b = 0;
+  const stepsTop = $("steps").getBoundingClientRect().top + scrollY;
+  for (const g of groups) {
+    g.el.style.height = (g.n * VH) + "px";
+    g.b0 = b;
+    if (g.parts) { g.parts.classList.toggle("single", mobile && g.el.id === "kind"); g.col.classList.toggle("top", !mobile && g.el.id === "kind"); g.single = false; }
+    else {
+      g.col.classList.remove("single");
+      const h = g.items.reduce((t, e) => t + e.offsetHeight, 0) + 14 * (g.items.length - 1);
+      g.single = mobile || h > VH * 0.92;
+      g.col.classList.toggle("single", g.single && g.items.length > 1);
+    }
+    g.top = g.el.getBoundingClientRect().top + scrollY - stepsTop;
+    for (let k = 0; k < g.n; k++) beats.push(g.top + VH / 2 + k * VH);
+    b += g.n;
+  }
+}
+function reveal(s){
+  const mobile = innerWidth <= 860;
+  for (const g of groups) {
+    const cur = clamp(Math.floor(s - g.b0 + 0.4), 0, g.n - 1);
+    const swap = g.parts ? (mobile && g.el.id === "kind") : g.single;
+    g.items.forEach((e, k) => {
+      const on = swap ? k === cur : k <= cur;
+      e.classList.toggle("in", on);
+      e.classList.toggle("past", !g.parts && !swap && k < cur);
+    });
+    if (g.el.id === "kind") {
+      $("legendWrap").classList.toggle("hide", cur < 1);
+      const L = $("legend").children;
+      L[0].className = "n" + (cur === 1 ? " hi" : cur === 2 ? " lo" : "");
+      L[1].className = "s" + (cur === 2 ? " lo" : "");
+      L[2].className = "f" + (cur === 2 ? " hi" : "");
+    }
+  }
+}
+
+/* stage geometry: cover the viewport, keep the light at 62% / 34% of the viewport */
+function layoutStage(){
+  const vw = innerWidth, vh = VH;
+  const W = Math.max(vw, vh * RATIO) * 1.06, H = W / RATIO;
+  box.style.width = W + "px"; box.style.height = H + "px";
+  box.style.left = (vw * LX - W * LX) + "px"; box.style.top = (vh * LY - H * LY) + "px";
+}
+
+/* the tender map: the fence mesh pulls back to Germany's outline, then the tenders light up */
+const MAP = window.TENDER_MAP, cv = $("map"), cx = cv.getContext("2d");
+let mg = null, mapDrawn = false;
+function layoutMap(){
+  const dpr = Math.min(devicePixelRatio || 1, 2), vw = innerWidth, vh = VH, mobile = vw <= 860;
+  cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const [x0, y0, x1, y1] = MAP.bbox, bw = x1 - x0, bh = y1 - y0, asp = bw / bh;
+  let H, mid, top;
+  if (mobile) { H = Math.min(vh * 0.40, vw * 0.84 / asp); mid = vw / 2; top = vh * 0.06; }
+  else { const left = Math.min(vw * 0.06 + 600, vw * 0.52), avail = vw - 28 - left;
+    H = Math.min(vh * 0.74, avail / asp); mid = left + avail / 2; top = (vh - H) / 2 - 14; }
+  const sc = H / bh, Wd = bw * sc, ox = mid - Wd / 2 - x0 * sc, oy = top - y0 * sc, w = MAP.w * sc;
+  const pt = (i, j) => [ox + (i * MAP.w + (j & 1) * MAP.w / 2) * sc, oy + j * MAP.w / 2 * sc];
+  const inside = new Set(MAP.cells.map(c => c[0] + "," + c[1]));
+  const pin = new Path2D(), pout = new Path2D(), h = w / 2;
+  const add = (p, x, y) => { p.moveTo(x, y - h); p.lineTo(x + h, y); p.lineTo(x, y + h); p.lineTo(x - h, y); p.closePath(); };
+  const i0 = Math.floor(-ox / w) - 2, i1 = Math.ceil((vw - ox) / w) + 2, j0 = Math.floor(-oy / h) - 2, j1 = Math.ceil((vh - oy) / h) + 2;
+  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const [x, y] = pt(i, j); add(inside.has(i + "," + j) ? pin : pout, x, y); }
+  const T = { n: [], s: [], f: [] };
+  for (const [i, j, c] of MAP.tenders) T[c].push(pt(i, j));
+  const left = mid - Wd / 2, rowY = top + H + Math.max(14, w * 1.4);
+  mg = { pin, pout, T, w, h, left, rowY, mobile,
+    cities: MAP.cities.map(([n, x, y]) => [n, ox + x * sc, oy + y * sc]) };
+}
+const mix = (a, b, t) => "rgb(" + a.map((v, k) => Math.round(v + (b[k] - v) * t)).join(",") + ")";
+function diamond(x, y, r){ cx.moveTo(x, y - r); cx.lineTo(x + r, y); cx.lineTo(x, y + r); cx.lineTo(x - r, y); cx.closePath(); }
+function drawMap(s){
+  const on = seg(s, 5.35, 5.9) * (1 - seg(s, 8.45, 8.95));
+  if (on <= 0.002) { if (mapDrawn) { cx.clearRect(0, 0, cv.width, cv.height); mapDrawn = false; } return on; }
+  mapDrawn = true;
+  const m = mg; cx.clearRect(0, 0, cv.width, cv.height);
+  const outA = 1 - seg(s, 6.0, 6.5), inA = 1 - 0.62 * seg(s, 6.4, 6.85);
+  cx.lineWidth = 1;
+  if (outA > 0.01) { cx.strokeStyle = "rgba(232,160,64," + (0.5 * on * outA) + ")"; cx.stroke(m.pout); }
+  cx.strokeStyle = "rgba(232,160,64," + (0.5 * on * inA) + ")"; cx.stroke(m.pin);
+  const ap = seg(s, 6.55, 7.0) * on, hN = seg(s, 6.85, 7.15) * (1 - seg(s, 7.65, 8.05)), hF = seg(s, 7.65, 8.05);
+  if (ap > 0.01) {
+    const r = m.h * (0.55 + 0.25 * ap);
+    cx.globalAlpha = ap * (1 - 0.55 * hF); cx.fillStyle = mix([70, 80, 102], [170, 176, 188], hN);
+    cx.beginPath(); for (const [x, y] of m.T.n) diamond(x, y, r); cx.fill();
+    cx.globalAlpha = ap * (0.92 - 0.35 * hN - 0.5 * hF); cx.fillStyle = "#a8742e";
+    cx.beginPath(); for (const [x, y] of m.T.s) diamond(x, y, r); cx.fill();
+    cx.globalAlpha = ap; cx.fillStyle = "#f2b134"; cx.shadowColor = "rgba(242,177,52,.9)"; cx.shadowBlur = 12 * hF;
+    cx.beginPath(); for (const [x, y] of m.T.f) diamond(x, y, r * (1 + 0.25 * hF)); cx.fill();
+    cx.shadowBlur = 0;
+    // the tenders that name no German region: a row under the map
+    const rr = Math.max(3, m.h * 0.55), step = rr * 2.1; let x = m.left + rr;
+    const row = [["none", [70, 80, 102]], ["some", null]];
+    cx.globalAlpha = ap * (1 - 0.55 * hF); cx.fillStyle = mix([70, 80, 102], [170, 176, 188], hN);
+    cx.beginPath(); for (let k = 0; k < MAP.wide.none; k++, x += step) diamond(x, m.rowY, rr); cx.fill();
+    cx.globalAlpha = ap * (0.92 - 0.35 * hN - 0.5 * hF); cx.fillStyle = "#a8742e";
+    cx.beginPath(); for (let k = 0; k < MAP.wide.some; k++, x += step) diamond(x, m.rowY, rr); cx.fill();
+    const nW = MAP.wide.none + MAP.wide.some + MAP.wide.full;
+    cx.globalAlpha = ap * 0.9; cx.fillStyle = "#9a968d"; cx.font = (m.mobile ? 9.5 : 10.5) + "px 'IBM Plex Mono', monospace";
+    cx.textBaseline = "top";
+    cx.fillText(nW + " · no German region named", m.left, m.rowY + rr + 6);
+    // a few city names, where the code is a city
+    cx.textBaseline = "middle"; cx.globalAlpha = ap * 0.85; cx.fillStyle = "#cfcac0";
+    for (const [n, x2, y2] of m.cities) cx.fillText(n, x2 + m.w * 2.6, y2);
+    cx.globalAlpha = 1;
+  }
+  return on;
+}
+
+/* scroll position in beats: s = k when beat k is centred in the viewport */
+function stepPos(){
+  const top = $("steps").getBoundingClientRect().top + scrollY;
+  const y = scrollY + innerHeight / 2 - top;
+  if (y <= beats[0]) return 0;
+  for (let i = 0; i < beats.length - 1; i++)
+    if (y < beats[i + 1]) return i + (y - beats[i]) / (beats[i + 1] - beats[i]);
+  return beats.length - 1 + (y - beats[beats.length - 1]) / innerHeight;
+}
+function set(id, op, tf){ const e = $(id); e.style.opacity = op; if (tf !== undefined) e.style.transform = tf; }
+
+/* intro: the lamp has a loose contact until the first scroll */
+let introDone = reduce, lampOff = 0;
+function endIntro(){
+  if (introDone && $("title").classList.contains("on")) return;
+  introDone = true; lampOff = 0;
+  $("title").classList.add("on"); $("hint").classList.add("off"); update();
+}
+(function flick(){
+  const q = [];
+  const r = (a, b) => a + Math.random() * (b - a);
+  function plan(){
+    q.push([0, r(900, 2600)]);
+    const n = 2 + Math.floor(Math.random() * 4);
+    for (let k = 0; k < n; k++) { q.push([r(0.8, 1), r(40, 170)]); q.push([0, r(30, 120)]); }
+    if (Math.random() < 0.35) { q.push([1, r(300, 750)]); q.push([0, r(60, 140)]); q.push([0.9, r(50, 110)]); }
+  }
+  function next(){
+    if (introDone) { lampOff = 0; update(); return; }
+    if (!q.length) plan();
+    const [st, d] = q.shift(); lampOff = st; update(); setTimeout(next, d);
+  }
+  if (!reduce) setTimeout(next, 700);
+})();
+
+function render(s){
+  const drift = reduce ? 0 : 1;
+  reveal(s);
+  const mapOn = drawMap(s);
+  // A: substation, fence slides faster than the plate (scenes 0-1); the fence gives way to the map mesh
+  const a = ease(seg(s, 0, 2.5));
+  const aOut = 1 - seg(s, 8.8, 9.3);
+  set("a_plate", aOut, "translateX(" + (1.2 - 2.4 * a) * drift + "%)");
+  set("a_plate_r", aOut * 0.9, "translateX(" + (1.2 - 2.4 * a) * drift + "%)");
+  set("a_plate_off", aOut * lampOff, "translateX(" + (1.2 - 2.4 * a) * drift + "%)");
+  set("a_fence", 1 - seg(s, 5.7, 6.3), "translateX(" + (4 - 9 * a) * drift + "%)");
+  // darkening: A in scenes 2-3, more under the map; C in scenes 7-9
+  const dimA = 0.45 * seg(s, 1.4, 2) + 0.3 * mapOn;
+  const dimC = 0.55 * seg(s, 14.5, 15) * (1 - seg(s, 18.4, 18.9));
+  set("dim", (s < 10 ? dimA * aOut : 0) + (s >= 13 ? dimC : 0));
+  // B: switch room, then the empty slot, then the push into it
+  set("b", seg(s, 8.8, 9.3) * (1 - seg(s, 11.6, 12)));
+  const push = ease(seg(s, 12.4, 13.3));
+  $("b_gap").style.transformOrigin = (SLOT[0] * 100) + "% " + (SLOT[1] * 100) + "%";
+  set("b_gap", seg(s, 11.6, 12) * (s < 13.6 ? 1 : 0), "scale(" + (1 + 8 * push * push) + ")");
+  $("black").style.opacity = seg(s, 13.0, 13.4) * (1 - seg(s, 13.45, 13.9));
+  // C: the yard, 04:00 -> 05:30 -> 07:00 -> tag
+  const c1 = seg(s, 13.4, 13.85), c2 = seg(s, 18.5, 19), c3 = seg(s, 19.3, 19.7), c4 = seg(s, 19.85, 20.2);
+  set("c_0400", c1); set("c_0530", c2); set("c_0700", c3); set("c_0700tag", c4);
+  set("c_r", c1 * 0.9);
+  $("c_r_img").src = "img/" + (c4 > .5 ? "c_0700tag" : c3 > .5 ? "c_0700" : c2 > .5 ? "c_0530" : "c_0400") + ".webp";
+  // the amber light: on in A and B (out with the lamp's loose contact), out with the missing panel, back in the yard, gone at sunrise
+  const lightOn = (1 - seg(s, 11.6, 12)) * (1 - lampOff) + c1 * (1 - 0.4 * c2) * (1 - c3);
+  $("glow").style.opacity = clamp(lightOn) * (1 - 0.75 * mapOn) * (reduce ? .8 : 1);
+  $("glowIn").style.animationPlayState = lightOn > 0.05 ? "running" : "paused";
+  // the left text fade lightens as dawn comes
+  $("mask").style.opacity = 1 - 0.55 * seg(s, 18.5, 19.6);
+}
+
+function update(){ render(stepPos()); }
+function relayout(){ layoutGroups(); layoutStage(); layoutMap(); update(); }
+addEventListener("resize", relayout);
+addEventListener("scroll", () => { if (!introDone && scrollY > 4) endIntro(); update(); }, { passive: true });
+if (reduce || scrollY > 4) { $("title").classList.add("on"); if (scrollY > 4) $("hint").classList.add("off"); }
+relayout();
+document.fonts && document.fonts.ready.then(relayout);
+window.__story = { render, beats: () => beats.length, scrollToStep(sv){ const top = $("steps").getBoundingClientRect().top + scrollY;
+  const i = Math.floor(sv), f = sv - i, c = i < beats.length - 1 ? beats[i] + f * (beats[i + 1] - beats[i]) : beats[beats.length - 1];
+  scrollTo(0, Math.max(0, top + c - innerHeight / 2)); } };
+const fixed = /s=([\d.]+)/.exec(location.hash);
+if (fixed) { requestAnimationFrame(() => window.__story.scrollToStep(parseFloat(fixed[1]))); }
+})();
+</script>
+</body>
+</html>

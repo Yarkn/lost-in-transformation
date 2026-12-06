@@ -1,0 +1,2690 @@
+{
+ "generated": "2026-12-06",
+ "source": "story2_ted/extraction.csv (field presence only, never the model values)",
+ "spec_fields": [
+  "rated_power_mva",
+  "voltage_pair_kv",
+  "vector_group",
+  "impedance_percent",
+  "tap_changer",
+  "losses_class_or_values",
+  "unit_count"
+ ],
+ "dropped_duplicates": [
+  "P282 (same SWU tender as P122)"
+ ],
+ "corrections_from_check": {
+  "full_spec_verified": [
+   "P105",
+   "P124",
+   "P131",
+   "P194",
+   "P199",
+   "P217",
+   "P277",
+   "P297",
+   "P304",
+   "P321"
+  ],
+  "P370": "model said full spec; text has no kV pair or vector group -> some",
+  "P236": "model said no spec; lot titles state MVA, kV pair, taps -> some",
+  "P255": "only spec was invented -> none",
+  "P376": "only spec was invented -> none"
+ },
+ "total": 378,
+ "counts": {
+  "none": 199,
+  "some": 169,
+  "full": 10
+ },
+ "title_only_no_description": 74,
+ "share_none": 0.526,
+ "tenders": [
+  {
+   "id": "P001",
+   "notice": "12297-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P002",
+   "notice": "15606-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P003",
+   "notice": "23773-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P004",
+   "notice": "24960-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P005",
+   "notice": "26876-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P006",
+   "notice": "29938-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P007",
+   "notice": "535395-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P008",
+   "notice": "522150-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P009",
+   "notice": "41136-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P010",
+   "notice": "43785-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P011",
+   "notice": "52085-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P012",
+   "notice": "85137-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P013",
+   "notice": "91848-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P014",
+   "notice": "100573-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P015",
+   "notice": "113997-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P016",
+   "notice": "127510-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P017",
+   "notice": "135128-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P018",
+   "notice": "136849-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P019",
+   "notice": "140932-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P020",
+   "notice": "141761-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P021",
+   "notice": "144987-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P022",
+   "notice": "145918-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P023",
+   "notice": "158995-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P024",
+   "notice": "217584-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P025",
+   "notice": "175536-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P026",
+   "notice": "252186-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P027",
+   "notice": "185202-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P028",
+   "notice": "194984-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P029",
+   "notice": "201385-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P030",
+   "notice": "220609-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P031",
+   "notice": "229143-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P032",
+   "notice": "525637-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P033",
+   "notice": "264112-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P034",
+   "notice": "267581-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P035",
+   "notice": "268840-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P036",
+   "notice": "276222-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P037",
+   "notice": "280811-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P038",
+   "notice": "290745-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P039",
+   "notice": "291674-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P040",
+   "notice": "291901-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P041",
+   "notice": "295244-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P042",
+   "notice": "302099-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P043",
+   "notice": "309006-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P044",
+   "notice": "575984-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P045",
+   "notice": "328025-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P046",
+   "notice": "331997-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P047",
+   "notice": "332225-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P048",
+   "notice": "344289-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P049",
+   "notice": "349219-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P050",
+   "notice": "373878-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P051",
+   "notice": "374081-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P052",
+   "notice": "382459-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P053",
+   "notice": "409249-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P054",
+   "notice": "444248-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P055",
+   "notice": "451560-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P056",
+   "notice": "476551-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P057",
+   "notice": "479771-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P058",
+   "notice": "485105-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P059",
+   "notice": "493760-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P060",
+   "notice": "516657-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P061",
+   "notice": "525252-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P062",
+   "notice": "536618-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P063",
+   "notice": "537870-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P064",
+   "notice": "553368-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P065",
+   "notice": "564280-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P066",
+   "notice": "579983-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P067",
+   "notice": "580538-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P068",
+   "notice": "594190-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P069",
+   "notice": "597187-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P070",
+   "notice": "633300-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P071",
+   "notice": "636589-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P072",
+   "notice": "645811-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P073",
+   "notice": "648658-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P074",
+   "notice": "665420-2023",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P075",
+   "notice": "673404-2023",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P076",
+   "notice": "680365-2023",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P077",
+   "notice": "703586-2023",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P078",
+   "notice": "706861-2023",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P079",
+   "notice": "719024-2023",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P080",
+   "notice": "734274-2023",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P081",
+   "notice": "734419-2023",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P082",
+   "notice": "743924-2023",
+   "class": "none",
+   "title_only": true,
+   "model_class": "none"
+  },
+  {
+   "id": "P083",
+   "notice": "745902-2023",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P084",
+   "notice": "748939-2023",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P085",
+   "notice": "752064-2023",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P086",
+   "notice": "783124-2023",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P087",
+   "notice": "122184-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P088",
+   "notice": "789083-2023",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P089",
+   "notice": "8348-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P090",
+   "notice": "10872-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P091",
+   "notice": "11101-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P092",
+   "notice": "41259-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P093",
+   "notice": "53998-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P094",
+   "notice": "57545-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P095",
+   "notice": "60989-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P096",
+   "notice": "67432-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P097",
+   "notice": "81807-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P098",
+   "notice": "89460-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P099",
+   "notice": "89933-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P100",
+   "notice": "103236-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P101",
+   "notice": "107615-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P102",
+   "notice": "108547-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P103",
+   "notice": "116541-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P104",
+   "notice": "122328-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P105",
+   "notice": "123158-2024",
+   "class": "full",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P106",
+   "notice": "125234-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P107",
+   "notice": "130440-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P108",
+   "notice": "133205-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P109",
+   "notice": "143773-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P110",
+   "notice": "146395-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P111",
+   "notice": "153599-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P112",
+   "notice": "164907-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P113",
+   "notice": "165067-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P114",
+   "notice": "168267-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P115",
+   "notice": "170328-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P116",
+   "notice": "172475-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P117",
+   "notice": "185622-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P118",
+   "notice": "185649-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P119",
+   "notice": "196890-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P120",
+   "notice": "219585-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P121",
+   "notice": "234861-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P122",
+   "notice": "248089-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P123",
+   "notice": "251214-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P124",
+   "notice": "251836-2024",
+   "class": "full",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P125",
+   "notice": "252943-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P126",
+   "notice": "255615-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P127",
+   "notice": "259936-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P128",
+   "notice": "281805-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P129",
+   "notice": "282005-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P130",
+   "notice": "282880-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P131",
+   "notice": "294609-2024",
+   "class": "full",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P132",
+   "notice": "298549-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P133",
+   "notice": "310326-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P134",
+   "notice": "318492-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P135",
+   "notice": "324342-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P136",
+   "notice": "339333-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P137",
+   "notice": "341737-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P138",
+   "notice": "349185-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P139",
+   "notice": "351418-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P140",
+   "notice": "352314-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P141",
+   "notice": "353687-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P142",
+   "notice": "354486-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P143",
+   "notice": "359878-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P144",
+   "notice": "360817-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P145",
+   "notice": "368862-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P146",
+   "notice": "371840-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P147",
+   "notice": "389608-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P148",
+   "notice": "393038-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P149",
+   "notice": "409704-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P150",
+   "notice": "411593-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P151",
+   "notice": "433744-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P152",
+   "notice": "438361-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P153",
+   "notice": "439199-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P154",
+   "notice": "440526-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P155",
+   "notice": "447864-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P156",
+   "notice": "458329-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P157",
+   "notice": "470266-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P158",
+   "notice": "472433-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P159",
+   "notice": "479802-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P160",
+   "notice": "481646-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P161",
+   "notice": "502356-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P162",
+   "notice": "503221-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P163",
+   "notice": "505944-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P164",
+   "notice": "507536-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P165",
+   "notice": "508929-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P166",
+   "notice": "509627-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P167",
+   "notice": "510637-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P168",
+   "notice": "512832-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P169",
+   "notice": "514276-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P170",
+   "notice": "548403-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P171",
+   "notice": "564905-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P172",
+   "notice": "569101-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P173",
+   "notice": "584484-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P174",
+   "notice": "611237-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P175",
+   "notice": "614341-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P176",
+   "notice": "619882-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P177",
+   "notice": "621960-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P178",
+   "notice": "631826-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P179",
+   "notice": "652465-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P180",
+   "notice": "654127-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P181",
+   "notice": "667580-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P182",
+   "notice": "670348-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P183",
+   "notice": "682897-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P184",
+   "notice": "699568-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P185",
+   "notice": "713115-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P186",
+   "notice": "718020-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P187",
+   "notice": "725489-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P188",
+   "notice": "737012-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P189",
+   "notice": "741578-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P190",
+   "notice": "745037-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P191",
+   "notice": "768633-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P192",
+   "notice": "774433-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P193",
+   "notice": "776178-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P194",
+   "notice": "781956-2024",
+   "class": "full",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P195",
+   "notice": "784057-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P196",
+   "notice": "786125-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P197",
+   "notice": "786908-2024",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P198",
+   "notice": "791047-2024",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P199",
+   "notice": "42724-2025",
+   "class": "full",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P200",
+   "notice": "52875-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P201",
+   "notice": "65060-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P202",
+   "notice": "83500-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P203",
+   "notice": "110409-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P204",
+   "notice": "120368-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P205",
+   "notice": "129853-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P206",
+   "notice": "135109-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P207",
+   "notice": "140585-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P208",
+   "notice": "162751-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P209",
+   "notice": "179740-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P210",
+   "notice": "181898-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P211",
+   "notice": "208737-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P212",
+   "notice": "210030-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P213",
+   "notice": "220939-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P214",
+   "notice": "250508-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P215",
+   "notice": "253610-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P216",
+   "notice": "257797-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P217",
+   "notice": "267386-2025",
+   "class": "full",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P218",
+   "notice": "270723-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P219",
+   "notice": "285389-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P220",
+   "notice": "289912-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P221",
+   "notice": "307905-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P222",
+   "notice": "316661-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P223",
+   "notice": "340557-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P224",
+   "notice": "340808-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P225",
+   "notice": "357692-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P226",
+   "notice": "366225-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P227",
+   "notice": "391135-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P228",
+   "notice": "404717-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P229",
+   "notice": "424951-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P230",
+   "notice": "432084-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P231",
+   "notice": "455467-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P232",
+   "notice": "458149-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P233",
+   "notice": "458583-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P234",
+   "notice": "459298-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P235",
+   "notice": "459532-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P236",
+   "notice": "464732-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P237",
+   "notice": "465860-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P238",
+   "notice": "466608-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P239",
+   "notice": "473796-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P240",
+   "notice": "474446-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P241",
+   "notice": "489068-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P242",
+   "notice": "489913-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P243",
+   "notice": "494988-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P244",
+   "notice": "505445-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P245",
+   "notice": "517284-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P246",
+   "notice": "521749-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P247",
+   "notice": "531661-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P248",
+   "notice": "533916-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P249",
+   "notice": "537902-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P250",
+   "notice": "541473-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P251",
+   "notice": "550021-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P252",
+   "notice": "553436-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P253",
+   "notice": "559470-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P254",
+   "notice": "562984-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P255",
+   "notice": "567635-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P256",
+   "notice": "568090-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P257",
+   "notice": "575326-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P258",
+   "notice": "579216-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P259",
+   "notice": "583198-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P260",
+   "notice": "599277-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P261",
+   "notice": "604480-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P262",
+   "notice": "614463-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P263",
+   "notice": "623686-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P264",
+   "notice": "626663-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P265",
+   "notice": "635875-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P266",
+   "notice": "662206-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P267",
+   "notice": "721139-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P268",
+   "notice": "723300-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P269",
+   "notice": "724649-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P270",
+   "notice": "725446-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P271",
+   "notice": "729559-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P272",
+   "notice": "737806-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P273",
+   "notice": "753986-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P274",
+   "notice": "762129-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P275",
+   "notice": "763618-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P276",
+   "notice": "767433-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P277",
+   "notice": "776855-2025",
+   "class": "full",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P278",
+   "notice": "810036-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P279",
+   "notice": "812075-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P280",
+   "notice": "816326-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P281",
+   "notice": "822092-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P283",
+   "notice": "831456-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P284",
+   "notice": "832632-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P285",
+   "notice": "841088-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P286",
+   "notice": "846937-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P287",
+   "notice": "857900-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P288",
+   "notice": "858236-2025",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P289",
+   "notice": "860043-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P290",
+   "notice": "860270-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P291",
+   "notice": "863429-2025",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P292",
+   "notice": "1983-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P293",
+   "notice": "54476-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P294",
+   "notice": "66967-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P295",
+   "notice": "67481-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P296",
+   "notice": "85500-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P297",
+   "notice": "87614-2026",
+   "class": "full",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P298",
+   "notice": "91393-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P299",
+   "notice": "98257-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P300",
+   "notice": "104087-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P301",
+   "notice": "145844-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P302",
+   "notice": "146773-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P303",
+   "notice": "147400-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P304",
+   "notice": "156711-2026",
+   "class": "full",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P305",
+   "notice": "167573-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P306",
+   "notice": "174715-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P307",
+   "notice": "174974-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P308",
+   "notice": "192439-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P309",
+   "notice": "194183-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P310",
+   "notice": "196369-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P311",
+   "notice": "224535-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P312",
+   "notice": "248457-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P313",
+   "notice": "251965-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P314",
+   "notice": "252191-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P315",
+   "notice": "253648-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P316",
+   "notice": "283517-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P317",
+   "notice": "286827-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P318",
+   "notice": "296267-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P319",
+   "notice": "297688-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P320",
+   "notice": "305820-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P321",
+   "notice": "331870-2026",
+   "class": "full",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P322",
+   "notice": "348892-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P323",
+   "notice": "356873-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P324",
+   "notice": "379853-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P325",
+   "notice": "380118-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P326",
+   "notice": "381465-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P327",
+   "notice": "382102-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P328",
+   "notice": "385525-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P329",
+   "notice": "386023-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P330",
+   "notice": "387758-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P331",
+   "notice": "389837-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P332",
+   "notice": "398126-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P333",
+   "notice": "402763-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P334",
+   "notice": "404440-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P335",
+   "notice": "413589-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P336",
+   "notice": "420758-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P337",
+   "notice": "442572-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P338",
+   "notice": "448484-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P339",
+   "notice": "462475-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P340",
+   "notice": "463371-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P341",
+   "notice": "465792-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P342",
+   "notice": "477585-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P343",
+   "notice": "479704-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P344",
+   "notice": "497286-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P345",
+   "notice": "519029-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P346",
+   "notice": "519415-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P347",
+   "notice": "523926-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P348",
+   "notice": "530806-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P349",
+   "notice": "534220-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P350",
+   "notice": "540535-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P351",
+   "notice": "550587-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P352",
+   "notice": "560219-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P353",
+   "notice": "573543-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P354",
+   "notice": "594062-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P355",
+   "notice": "604607-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P356",
+   "notice": "617153-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P357",
+   "notice": "622537-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P358",
+   "notice": "641086-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P359",
+   "notice": "642549-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P360",
+   "notice": "646987-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P361",
+   "notice": "657267-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P362",
+   "notice": "657580-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P363",
+   "notice": "678611-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P364",
+   "notice": "699334-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P365",
+   "notice": "702785-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P366",
+   "notice": "729288-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P367",
+   "notice": "734822-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P368",
+   "notice": "739936-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P369",
+   "notice": "742832-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P370",
+   "notice": "755154-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P371",
+   "notice": "759967-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P372",
+   "notice": "762059-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P373",
+   "notice": "766490-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P374",
+   "notice": "782645-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P375",
+   "notice": "811438-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P376",
+   "notice": "828547-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P377",
+   "notice": "830770-2026",
+   "class": "some",
+   "title_only": false,
+   "model_class": "some"
+  },
+  {
+   "id": "P378",
+   "notice": "832180-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  },
+  {
+   "id": "P379",
+   "notice": "837358-2026",
+   "class": "none",
+   "title_only": false,
+   "model_class": "none"
+  }
+ ]
+}
