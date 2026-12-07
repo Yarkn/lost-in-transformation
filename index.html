@@ -147,6 +147,11 @@ a{color:var(--amber-hi)}
   .end{padding:8vh 16px 6vh}
 }
 @media (prefers-reduced-motion:reduce){ #glowIn{animation:none;opacity:.8} .ripple{display:none} .rv,.hero .ccard{transition:none} .hint i{animation:none} }
+.tip{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-left:4px;border:1px solid var(--amber-dim);border-radius:50%;font-family:var(--mono);font-size:10px;line-height:1;color:var(--amber);cursor:help;position:relative;vertical-align:2px}
+.tip::after{content:attr(data-tip);position:absolute;left:-8px;bottom:calc(100% + 8px);width:max-content;max-width:240px;padding:7px 10px;border-radius:6px;background:#0b1019;border:1px solid var(--amber-dim);color:#e8e4da;font-family:var(--sans);font-size:13px;line-height:1.4;text-align:left;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20}
+.tip:hover::after,.tip:focus::after{opacity:1}
+.nw{white-space:nowrap}
+.lead{font-family:var(--serif);font-size:1.12em;color:#efe9dc}
 </style>
 </head>
 <body>
@@ -203,8 +208,8 @@ a{color:var(--amber-hi)}
     <section class="grp"><div class="col">
       <div class="ccard wide rv">
         <div class="sec">The fix takes years</div>
-        <p>The real fix is a new substation, stepping 110 kV down to 20 kV.</p>
-        <p>The utility could not find a maker close to home that met its specification and delivery time. The two transformers <a href="https://www.zfk.de/energie/strom/trafos-nadeloehr-netzausbau-stadtwerke-stromnetz-beschaffung" target="_blank" rel="noopener">come from Ljubljana</a>.</p>
+        <p class="lead">The town needed a bigger substation, and that takes years.</p>
+        <p>The utility could not find a maker close to home that met its specification and delivery time. The two transformers <a href="https://www.zfk.de/energie/strom/trafos-nadeloehr-netzausbau-stadtwerke-stromnetz-beschaffung" target="_blank" rel="noopener">come from Ljubljana</a><span class="nw">.<span class="tip" tabindex="0" data-tip="The new substation steps 110 kV down to 20 kV." aria-label="The new substation steps 110 kV down to 20 kV.">i</span></span></p>
         <p>It <a href="https://www.zfk.de/strom/oranienburg-umspannwerk-baustart-lieferschwierigkeiten" target="_blank" rel="noopener">opens at the end of 2027</a> at the earliest, nearly four years after the pause.</p>
         <div class="fig" role="img" aria-label="Timeline: April 2024 pause, May 2024 stopgap, March 2026 groundwork, end 2027 or early 2028 opening">
           <div class="tl" id="timeline"></div>
@@ -215,7 +220,8 @@ a{color:var(--amber-hi)}
     <section class="grp"><div class="col">
       <div class="ccard wide rv">
         <div class="sec">The wait</div>
-        <p>In Germany, about 270 GW of wind, solar and batteries <a href="https://www.duh.de/presse/pressemitteilungen/pressemitteilung/verzoegerungen-beim-netzanschluss-blockieren-in-deutschland-investitionen-von-ueber-45-milliarden-euro/" target="_blank" rel="noopener">have asked for a grid connection</a> and are waiting. Not all will be built, and hardware is one hold-up among several, next to permits and staff.</p>
+        <p class="lead">Thousands of projects are queuing for the grid.</p>
+        <p>In Germany, about 270 GW of wind, solar and batteries <a href="https://www.duh.de/presse/pressemitteilungen/pressemitteilung/verzoegerungen-beim-netzanschluss-blockieren-in-deutschland-investitionen-von-ueber-45-milliarden-euro/" target="_blank" rel="noopener">have asked for a grid connection</a> and are waiting. Each needs a transformer, the box that connects a solar park to the grid. Not all will be built, and hardware is one hold-up among several, next to permits and staff.</p>
         <div class="fig" role="img" aria-label="Connection requests: 140 GW renewables and 130 GW batteries">
           <div class="ttl">connection requests</div>
           <div class="stackbar"><div class="seg-amber" style="width:51.85%">Renewables 140 GW</div><div class="seg-grey" style="width:48.15%">Batteries 130 GW</div></div>
@@ -223,20 +229,21 @@ a{color:var(--amber-hi)}
       </div>
       <div class="ccard wide rv">
         <div class="sec">The wait</div>
-        <p>A medium-voltage transformer takes 6 to 12 months to arrive. A high-voltage one takes 18 to 36 months, sometimes four years.</p>
-        <p>Some grid components take up to six years, <a href="https://www.ingenieur.de/rekord-netzausbau-bei-tennet-die-energiewende-scheitert-nicht-am-geld-9c80fa98-c11c-4ea9-a289-3f6a34d5f8dc/" target="_blank" rel="noopener">one trade report says</a>.</p>
-        <div class="fig" role="img" aria-label="Lead times in months: Siemens Energy MV 6 to 12; Siemens Energy HV 18 to 36; Hitachi Energy power transformers 12 to 24; BKW up to 48">
-          <div class="rrow"><div>Siemens Energy, MV</div><div class="rtrack"><div class="rfill" style="left:12.5%;width:12.5%"><span>6–12 mo</span></div></div></div>
-          <div class="rrow"><div>Siemens Energy, HV</div><div class="rtrack"><div class="rfill" style="left:37.5%;width:37.5%"><span>18–36 mo</span></div></div></div>
-          <div class="rrow"><div>Hitachi Energy, power transformers</div><div class="rtrack"><div class="rfill" style="left:25%;width:25%"><span>12–24 mo</span></div></div></div>
-          <div class="rrow"><div>BKW</div><div class="rtrack"><div class="rfill grey upto" style="left:0;width:100%"><span>up to 48 mo</span></div></div></div>
+        <p class="lead">The boxes themselves take years to arrive.</p>
+        <p>Some grid parts now take up to six years, <a href="https://www.ingenieur.de/rekord-netzausbau-bei-tennet-die-energiewende-scheitert-nicht-am-geld-9c80fa98-c11c-4ea9-a289-3f6a34d5f8dc/" target="_blank" rel="noopener">one trade report says</a>. A large transformer usually takes one and a half to three years.</p>
+        <div class="fig" role="img" aria-label="Lead times in months: small local transformer 6 to 12; large grid transformer 18 to 36; Hitachi Energy large transformer 12 to 24; industry headline up to 48">
+          <div class="rrow"><div>Small local transformer (Siemens <span class="nw">Energy)<span class="tip" tabindex="0" data-tip="Medium voltage" aria-label="Medium voltage">i</span></span></div><div class="rtrack"><div class="rfill" style="left:12.5%;width:12.5%"><span>6–12 mo</span></div></div></div>
+          <div class="rrow"><div>Large grid transformer (Siemens <span class="nw">Energy)<span class="tip" tabindex="0" data-tip="High voltage" aria-label="High voltage">i</span></span></div><div class="rtrack"><div class="rfill" style="left:37.5%;width:37.5%"><span>18–36 mo</span></div></div></div>
+          <div class="rrow"><div>Large transformer (Hitachi Energy)</div><div class="rtrack"><div class="rfill" style="left:25%;width:25%"><span>12–24 mo</span></div></div></div>
+          <div class="rrow"><div>Industry, worst case</div><div class="rtrack"><div class="rfill grey upto" style="left:0;width:100%"><span>up to 48 mo</span></div></div></div>
           <div class="raxis"><span>0</span><span>12</span><span>24</span><span>36</span><span>48 months</span></div>
         </div>
         <div class="cap">All four bars: <a href="https://www.zfk.de/energie/strom/trafos-nadeloehr-netzausbau-stadtwerke-stromnetz-beschaffung" target="_blank" rel="noopener">ZfK, 22 Jun 2026</a>.</div>
       </div>
       <div class="ccard wide rv">
         <div class="sec">The wait</div>
-        <p>In Europe and North America, buyers <a href="https://www.mckinsey.com/industries/electric-power-and-natural-gas/our-insights/the-transformer-supercycle-why-demand-is-outrunning-supply" target="_blank" rel="noopener">wanted 914 GVA of power transformers</a> in 2025. Factories supplied 566.</p>
+        <p class="lead">Factories can't keep up.</p>
+        <p>In Europe and North America, factories built only <a href="https://www.mckinsey.com/industries/electric-power-and-natural-gas/our-insights/the-transformer-supercycle-why-demand-is-outrunning-supply" target="_blank" rel="noopener">about six in ten of the large transformers</a> buyers wanted in <span class="nw">2025.<span class="tip" tabindex="0" data-tip="Demand 914 GVA, supply 566 GVA (GVA measures total transformer capacity)." aria-label="Demand 914 GVA, supply 566 GVA (GVA measures total transformer capacity).">i</span></span></p>
         <div class="fig" role="img" aria-label="Power transformers 2025: demand 914 GVA, supply 566 GVA">
           <div class="hbar seg-grey" style="width:100%">Demand 914 GVA</div>
           <div class="hbar seg-amber" style="width:61.93%">Supply 566 GVA</div>
@@ -249,7 +256,8 @@ a{color:var(--amber-hi)}
         <div class="sec">One of a kind</div>
         <div class="parts">
           <div class="rv">
-            <p><a href="https://www.siemens-energy.com/global/en/offerings/power-transmission/portfolio/transformers/power-transformers.html" target="_blank" rel="noopener">Siemens Energy says</a> almost all its power transformers, from 20 MVA to well above 1,000 MVA, are tailor-made.</p>
+            <p class="lead">Almost every large transformer is built for one site only.</p>
+            <p><a href="https://www.siemens-energy.com/global/en/offerings/power-transmission/portfolio/transformers/power-transformers.html" target="_blank" rel="noopener">Siemens Energy says</a> almost all its large transformers are <span class="nw">tailor-made.<span class="tip" tabindex="0" data-tip="From 20 MVA to well above 1,000 MVA." aria-label="From 20 MVA to well above 1,000 MVA.">i</span></span></p>
             <p>So what do buyers ask for? Their public tenders show it.</p>
           </div>
           <div class="rv">
@@ -257,7 +265,7 @@ a{color:var(--amber-hi)}
             <p>About half say nothing about the unit in the notice itself.</p>
           </div>
           <div class="rv">
-            <p>Only 10 state even the four basics needed to judge a swap: power, voltages, vector group and impedance.</p>
+            <p>Only 10 give the four basics you'd need to tell whether another unit could <span class="nw">fit.<span class="tip" tabindex="0" data-tip="Power, voltages, vector group and impedance." aria-label="Power, voltages, vector group and impedance.">i</span></span></p>
           </div>
         </div>
         <div class="keep" id="legendWrap">
@@ -274,14 +282,15 @@ a{color:var(--amber-hi)}
     <section class="grp"><div class="col">
       <div class="ccard rv">
         <div class="sec">Standard is coming</div>
-        <p>Some buyers already order by standard type.</p>
-        <p><a href="https://ted.europa.eu/en/notice/548959-2023/pdf" target="_blank" rel="noopener">Stedin</a>, a Dutch grid operator, buys power transformers in eight coded types: about 230 units over eight years.</p>
-        <p><a href="https://assets.cdn.netze-bw.de/xytfb1vrn7of/4EeQ0SLzbZJiqffnnEcG5X/0e75d44b648ec43fe99b36a7a9702f84/electricity-grid-services.pdf" target="_blank" rel="noopener">Netze BW</a> offers a standard 110 kV substation design in three sizes: 25, 40 and 63 MVA.</p>
+        <p class="lead">Some buyers have started ordering off a list instead.</p>
+        <p><a href="https://ted.europa.eu/en/notice/548959-2023/pdf" target="_blank" rel="noopener">Stedin</a>, a Dutch grid operator, buys its transformers in eight set types: about 230 units over eight years.</p>
+        <p><a href="https://assets.cdn.netze-bw.de/xytfb1vrn7of/4EeQ0SLzbZJiqffnnEcG5X/0e75d44b648ec43fe99b36a7a9702f84/electricity-grid-services.pdf" target="_blank" rel="noopener">Netze BW</a> sells a standard grid connection for solar and wind parks in three sizes, like a catalogue <span class="nw">product.<span class="tip" tabindex="0" data-tip="A 110 kV substation in 25, 40 and 63 MVA." aria-label="A 110 kV substation in 25, 40 and 63 MVA.">i</span></span></p>
       </div>
       <div class="ccard rv">
         <div class="sec">Standard is coming</div>
-        <p><a href="https://ted.europa.eu/de/notice/289912-2025/pdf" target="_blank" rel="noopener">Bavarian municipal utilities</a> buy up to 140 local-network transformers together.</p>
-        <p>New <a href="https://eur-lex.europa.eu/eli/reg/2024/573/oj" target="_blank" rel="noopener">EU F-gas rules</a> also push medium-voltage switchgear toward new designs from 2026.</p>
+        <p class="lead">Buyers are pooling orders too.</p>
+        <p><a href="https://ted.europa.eu/de/notice/289912-2025/pdf" target="_blank" rel="noopener">Bavarian municipal utilities</a> buy up to 140 small local transformers together.</p>
+        <p>New <a href="https://eur-lex.europa.eu/eli/reg/2024/573/oj" target="_blank" rel="noopener">EU climate rules</a> also force new designs for switching gear from <span class="nw">2026.<span class="tip" tabindex="0" data-tip="EU F-gas rules, Regulation (EU) 2024/573: medium-voltage switchgear." aria-label="EU F-gas rules, Regulation (EU) 2024/573: medium-voltage switchgear.">i</span></span></p>
         <p>A standard unit fits more than one site. So a spare could move.</p>
       </div>
     </div></section>
@@ -289,34 +298,35 @@ a{color:var(--amber-hi)}
     <section class="grp"><div class="col">
       <div class="ccard rv">
         <div class="sec">Why now</div>
-        <p>Siemens Energy's new transformer capacity in <a href="https://www.siemens-energy.com/de/de/home/press-releases/siemens-energy-invests--220-million.html" target="_blank" rel="noopener">Nuremberg</a> arrives only in 2028.</p>
-        <p>Germany's <a href="https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Artikel/Service/Gesetzesvorhaben/2026/20260812-entwurf-netzanschlusspaket.html" target="_blank" rel="noopener">draft grid package</a> would move connections from first come, first served to first ready, first served.</p>
-        <p>In the US, <a href="https://dealroom.co/companies/fluxco/" target="_blank" rel="noopener">FluxCo</a>, a marketplace for sourcing transformers, raised $26 million in July 2026.</p>
+        <p class="lead">Two deadlines make this urgent.</p>
+        <p>Siemens Energy's new transformer factory space in <a href="https://www.siemens-energy.com/de/de/home/press-releases/siemens-energy-invests--220-million.html" target="_blank" rel="noopener">Nuremberg</a> arrives only in 2028.</p>
+        <p>A <a href="https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Artikel/Service/Gesetzesvorhaben/2026/20260812-entwurf-netzanschlusspaket.html" target="_blank" rel="noopener">draft German law</a> would hand out grid connections by readiness: first ready, first served, not first <span class="nw">come.<span class="tip" tabindex="0" data-tip="Grid connection package, BMWE draft, Aug 2026." aria-label="Grid connection package, BMWE draft, Aug 2026.">i</span></span></p>
       </div>
     </div></section>
 
     <section class="grp"><div class="col">
       <div class="ccard rv">
-        <div class="sec">Stranded in the yard</div>
-        <p>When a project slips, a paid-for transformer can end up in storage.</p>
+        <div class="sec">Idle in the yard</div>
+        <p class="lead">When a project slips, a paid-for transformer can sit unused in storage.</p>
       </div>
       <div class="ccard rv">
-        <div class="sec">Stranded in the yard</div>
-        <p><a href="https://www.zfk.de/energie/strom/trafo-engpass-stadtwerke-netzausbau-freie-technik" target="_blank" rel="noopener">One broker, whose firm matches such units, describes a typical case.</a> A utility orders a local-network station for about 60 new homes with heat pumps. Promised for May, it slips to October, and a stopgap costs money. A few kilometres away, a matching station may sit with a developer whose solar park slipped.</p>
+        <div class="sec">Idle in the yard</div>
+        <p><a href="https://www.zfk.de/energie/strom/trafo-engpass-stadtwerke-netzausbau-freie-technik" target="_blank" rel="noopener">One broker, whose firm matches such units, describes a typical case.</a> A utility orders a small station for about 60 new homes with heat pumps. Promised for May, it slips to October, and a stopgap costs money. A few kilometres away, a matching station may sit with a developer whose solar park slipped.</p>
       </div>
       <div class="ccard rv">
-        <div class="sec">Stranded in the yard</div>
-        <p>Nobody keeps a central record of these units. Owners avoid public listings, the same broker writes, because a listing reveals a planning mistake and pushes down the price.</p>
-        <div class="counter">Units on record: —</div>
+        <div class="sec">Idle in the yard</div>
+        <p>Nobody keeps a central record of these idle units. Owners avoid public listings, the same broker writes, because a listing reveals a planning mistake and pushes down the price.</p>
+        <div class="counter">Units on record: none</div>
       </div>
     </div></section>
 
     <section class="grp"><div class="col">
       <div class="ccard wide rv">
         <div class="sec">What a year is worth</div>
+        <p class="lead">A year's delay has a price.</p>
         <p>One transformer can connect a 50 MW solar park.</p>
         <p>Connected a year earlier, the park makes about 50 GWh more clean power.</p>
-        <p>That avoids about 34,000 tonnes of CO₂: roughly €12 million of <a href="https://www.umweltbundesamt.de/system/files/medien/384/bilder/dateien/6_Tab_UBA-Empfehlung-Klimakosten_2026-07-06_1.pdf" target="_blank" rel="noopener">climate damage</a>.</p>
+        <p>That avoids about 34,000 tonnes of CO₂: roughly €12 million of <a href="https://www.umweltbundesamt.de/system/files/medien/384/bilder/dateien/6_Tab_UBA-Empfehlung-Klimakosten_2026-07-06_1.pdf" target="_blank" rel="noopener">climate damage</a>. For every gigawatt of solar connected a year earlier, that is about €240 million.</p>
         <div class="chain" role="img" aria-label="1 unit, 50 GWh, 34,000 tonnes of CO2, 12 million euros">
           <span class="node">1 unit</span><span class="arr">→</span><span class="node">50 GWh</span><span class="arr">→</span><span class="node">34,000 t CO₂</span><span class="arr">→</span><span class="node last">€12M</span>
         </div>
@@ -327,21 +337,21 @@ a{color:var(--amber-hi)}
     <section class="grp"><div class="col">
       <div class="ccard rv">
         <div class="sec">Who already does parts of this</div>
-        <p>The pieces exist, but apart.</p>
-        <p>In the US, marketplaces match buyers with new and used units, some with independent inspection reports.</p>
-        <p>In Europe, brokers match waiting buyers with unused units, makers refurbish old units for new uses, rental firms lend mobile substations, and specialists assess condition.</p>
+        <p class="lead">Listings already exist, but nobody vouches for the units.</p>
+        <p><a href="https://dealroom.co/companies/fluxco/" target="_blank" rel="noopener">FluxCo</a> raised $26M to source new transformers, and <a href="https://app.dealroom.co/companies/equiptra" target="_blank" rel="noopener">Equiptra</a> trades used and surplus units checked against maker records, while listing sites like <a href="https://surplusrecord.com/electrical-power/transformers-new-and-used/" target="_blank" rel="noopener">Surplus Record</a> leave checks to each dealer.</p>
+        <p>In Europe, a broker matches waiting buyers with idle units, makers refurbish old units for new uses, rental firms lend mobile substations, and specialists assess condition.</p>
       </div>
       <div class="ccard wide table rv">
         <div class="sec">Who already does parts of this</div>
-        <p>What public sources don't show: anyone who vouches for a stranded unit to a new owner and backs it with a warranty.</p>
+        <p>What public sources don't show: anyone who vouches for an idle unit to a new owner and backs it with a warranty.</p>
         <div class="tablewrap"><table class="who">
           <thead><tr><th></th><th>Find a unit</th><th>Inspect / refurbish</th><th>Rent</th><th class="gap">Certify for a new owner with warranty</th></tr></thead>
           <tbody>
-            <tr><td class="firm"><a href="https://dealroom.co/companies/fluxco/" target="_blank" rel="noopener">FluxCo</a> (US)</td><td class="on">sourcing marketplace, 150+ vetted makers</td><td></td><td></td><td class="empty"></td></tr>
-            <tr><td class="firm"><a href="https://refound-site.pages.dev/" target="_blank" rel="noopener">Refound</a> (US)</td><td class="on">new, used, refurbished</td><td class="on">third-party-verified reports</td><td></td><td class="empty"></td></tr>
-            <tr><td class="firm"><a href="https://app.dealroom.co/companies/equiptra" target="_blank" rel="noopener">Equiptra</a> (US)</td><td class="on">marketplace for surplus grid equipment, incl. high-voltage transformers</td><td></td><td></td><td class="empty"></td></tr>
+            <tr><td class="firm"><a href="https://dealroom.co/companies/fluxco/" target="_blank" rel="noopener">FluxCo</a> (US)</td><td class="on">sourcing marketplace linking buyers with makers</td><td></td><td></td><td class="empty"></td></tr>
+            <tr><td class="firm"><a href="https://surplusrecord.com/electrical-power/transformers-new-and-used/" target="_blank" rel="noopener">Surplus Record</a> (US)</td><td class="on">listings of used industrial equipment since 1924, incl. substation transformers; no inspection</td><td></td><td></td><td class="empty"></td></tr>
+            <tr><td class="firm"><a href="https://app.dealroom.co/companies/equiptra" target="_blank" rel="noopener">Equiptra</a></td><td class="on">used and surplus units, listings checked against maker records</td><td></td><td></td><td class="empty"></td></tr>
             <tr><td class="firm"><a href="https://www.zfk.de/redaktion/wynn-goethling" target="_blank" rel="noopener">Safe G Energy</a> (Germany)</td><td class="on">matches buyers with makers and with owners of uninstalled units</td><td></td><td></td><td class="empty"></td></tr>
-            <tr><td class="firm"><a href="https://futurezone.at/b2b/sparox-wien-energie-startet-plattform-fuer-energie-ersatzteile/400614827" target="_blank" rel="noopener">Sparox</a> (Austria)</td><td class="on">Wien Energie's marketplace for power-plant spare parts (pumps, instruments)</td><td></td><td></td><td class="empty"></td></tr>
+            <tr><td class="firm"><a href="https://futurezone.at/b2b/sparox-wien-energie-startet-plattform-fuer-energie-ersatzteile/400614827" target="_blank" rel="noopener">Sparox</a> (Austria)</td><td class="on">Wien Energie's marketplace for energy-plant spare parts (pumps, instruments)</td><td></td><td></td><td class="empty"></td></tr>
             <tr><td class="firm"><a href="https://www.hitachienergy.com/uk-ie/en/news-and-events/customer-stories/helping-helen-to-drive-finland-energy-transition-with-modernized-transformers" target="_blank" rel="noopener">Hitachi Energy</a> (Finland, for Helen)</td><td></td><td class="on">two 140 MVA units from a coal plant, planned for new use</td><td></td><td class="empty"></td></tr>
             <tr><td class="firm"><a href="https://transformer-technology.com/siemens-energy-breaks-ground-on-transformer-service-center-in-linz-austria/" target="_blank" rel="noopener">Siemens Energy</a> (Linz service centre)</td><td></td><td class="on">across makers</td><td></td><td class="empty"></td></tr>
             <tr><td class="firm"><a href="https://transformer-technology.com/zeppelin-rentals-expands-fleet-with-mobile-transformer-acquisition/" target="_blank" rel="noopener">Zeppelin Rentals / BEFRA</a> (Germany)</td><td></td><td></td><td class="on">mobile substations</td><td class="empty"></td></tr>
@@ -355,11 +365,13 @@ a{color:var(--amber-hi)}
     <section class="grp"><div class="col">
       <div class="ccard rv">
         <div class="sec">What could fix it<span class="tag">Opinion</span></div>
-        <p>A confidential registry of stranded units could help, each with a condition certificate: test report, oil analysis, storage history.</p>
+        <p class="lead">The first step is a trusted record of idle units.</p>
+        <p>A confidential registry could list them, each with a condition certificate: test report, oil analysis, storage history.</p>
         <p>An insurer could back each unit with a warranty that passes to the new owner.</p>
-        <p>It would start where designs already repeat, such as 110 kV park transformers.</p>
-        <p>The first users could be developers, who often own their substations (<a href="https://press.siemens.com/de/de/pressemitteilung/ahausen-gestaltet-energiewende-neues-umspannwerk-schafft-grundlage-fuer-solarpark" target="_blank" rel="noopener">Enerparc alone runs 37</a>) and usually don't have to run public tenders.</p>
-        <p>Each placement would show which specifications can swap. Over time, that could become a shared reference.</p>
+        <p>It would start where designs already repeat, such as the transformers that connect solar and wind parks.</p>
+        <p>The first users could be developers, who often own their grid connections (<a href="https://press.siemens.com/de/de/pressemitteilung/ahausen-gestaltet-energiewende-neues-umspannwerk-schafft-grundlage-fuer-solarpark" target="_blank" rel="noopener">Enerparc alone runs 37</a>) and usually don't have to run public tenders.</p>
+        <p>Each placement would show which units can swap. Over time, that could become a shared reference.</p>
+        <p>This is the first bet, not the only one: climate rules force new switching gear, and standard designs open room for software that turns one-offs into catalogue products.</p>
       </div>
     </div></section>
 
@@ -380,14 +392,14 @@ a{color:var(--amber-hi)}
   <ul>
     <li>Oranienburg: <a href="https://www.giga.de/news/waermepumpen-kollaps-so-geht-es-nach-der-strom-notbremse-weiter/" target="_blank" rel="noopener">giga.de, 30 Apr 2024</a> · <a href="https://www.zfk.de/strom/oranienburg-umspannwerk-baustart-lieferschwierigkeiten" target="_blank" rel="noopener">ZfK, 6 May 2026</a> · <a href="https://www.zfk.de/energie/strom/trafos-nadeloehr-netzausbau-stadtwerke-stromnetz-beschaffung" target="_blank" rel="noopener">ZfK, 22 Jun 2026</a></li>
     <li>Queue: <a href="https://www.duh.de/presse/pressemitteilungen/pressemitteilung/verzoegerungen-beim-netzanschluss-blockieren-in-deutschland-investitionen-von-ueber-45-milliarden-euro/" target="_blank" rel="noopener">AFRY for Beyond Fossil Fuels, via DUH, Jun 2026</a></li>
-    <li>Lead times: ZfK, 22 Jun 2026 (above; paywalled) · Up to six years: <a href="https://www.ingenieur.de/rekord-netzausbau-bei-tennet-die-energiewende-scheitert-nicht-am-geld-9c80fa98-c11c-4ea9-a289-3f6a34d5f8dc/" target="_blank" rel="noopener">ingenieur.de</a></li>
+    <li>Lead times: ZfK, 22 Jun 2026 (above; the worst case is its subtitle, "up to four years") · Up to six years: <a href="https://www.ingenieur.de/rekord-netzausbau-bei-tennet-die-energiewende-scheitert-nicht-am-geld-9c80fa98-c11c-4ea9-a289-3f6a34d5f8dc/" target="_blank" rel="noopener">ingenieur.de</a></li>
     <li>Supply gap: <a href="https://www.mckinsey.com/industries/electric-power-and-natural-gas/our-insights/the-transformer-supercycle-why-demand-is-outrunning-supply" target="_blank" rel="noopener">McKinsey, 18 Sep 2026</a></li>
     <li>Tailor-made: <a href="https://www.siemens-energy.com/global/en/offerings/power-transmission/portfolio/transformers/power-transformers.html" target="_blank" rel="noopener">Siemens Energy</a></li>
     <li>Stedin: <a href="https://ted.europa.eu/en/notice/548959-2023/pdf" target="_blank" rel="noopener">TED 548959-2023</a> (lots 1 to 8 together) · <a href="https://assets.cdn.netze-bw.de/xytfb1vrn7of/4EeQ0SLzbZJiqffnnEcG5X/0e75d44b648ec43fe99b36a7a9702f84/electricity-grid-services.pdf" target="_blank" rel="noopener">Netze BW (May 2023)</a> · Bavarian joint purchase: <a href="https://ted.europa.eu/de/notice/289912-2025/pdf" target="_blank" rel="noopener">TED 289912-2025</a> · F-gas: <a href="https://eur-lex.europa.eu/eli/reg/2024/573/oj" target="_blank" rel="noopener">Regulation (EU) 2024/573</a></li>
-    <li>Why now: <a href="https://www.siemens-energy.com/de/de/home/press-releases/siemens-energy-invests--220-million.html" target="_blank" rel="noopener">Siemens Energy, Nuremberg</a> · <a href="https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Artikel/Service/Gesetzesvorhaben/2026/20260812-entwurf-netzanschlusspaket.html" target="_blank" rel="noopener">BMWE, draft grid connection package</a> (a draft; first reading 24 Sep 2026) · <a href="https://dealroom.co/companies/fluxco/" target="_blank" rel="noopener">FluxCo funding (Dealroom)</a> · Developer substations: <a href="https://press.siemens.com/de/de/pressemitteilung/ahausen-gestaltet-energiewende-neues-umspannwerk-schafft-grundlage-fuer-solarpark" target="_blank" rel="noopener">Siemens/Enerparc, 16 Jul 2026</a></li>
-    <li>Stranded stock: <a href="https://www.zfk.de/energie/strom/trafo-engpass-stadtwerke-netzausbau-freie-technik" target="_blank" rel="noopener">ZfK guest article, 27 Oct 2026</a>. Its author, <a href="https://www.zfk.de/redaktion/wynn-goethling" target="_blank" rel="noopener">Wynn Göthling</a>, runs Safe G Energy, which matches such units with buyers.</li>
+    <li>Why now: <a href="https://www.siemens-energy.com/de/de/home/press-releases/siemens-energy-invests--220-million.html" target="_blank" rel="noopener">Siemens Energy, Nuremberg</a> (Siemens Energy now trades as Omterra) · <a href="https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Artikel/Service/Gesetzesvorhaben/2026/20260812-entwurf-netzanschlusspaket.html" target="_blank" rel="noopener">BMWE, draft grid connection package</a> (a draft; first reading 24 Sep 2026) · <a href="https://dealroom.co/companies/fluxco/" target="_blank" rel="noopener">FluxCo funding (Dealroom)</a> · Developer substations: <a href="https://press.siemens.com/de/de/pressemitteilung/ahausen-gestaltet-energiewende-neues-umspannwerk-schafft-grundlage-fuer-solarpark" target="_blank" rel="noopener">Siemens/Enerparc, 16 Jul 2026</a></li>
+    <li>Idle stock: <a href="https://www.zfk.de/energie/strom/trafo-engpass-stadtwerke-netzausbau-freie-technik" target="_blank" rel="noopener">ZfK guest article, 27 Oct 2026</a>. Its author, <a href="https://www.zfk.de/redaktion/wynn-goethling" target="_blank" rel="noopener">Wynn Göthling</a>, runs Safe G Energy, which matches such units with buyers.</li>
     <li>Value: <a href="https://www.umweltbundesamt.de/system/files/medien/384/bilder/dateien/6_Tab_UBA-Empfehlung-Klimakosten_2026-07-06_1.pdf" target="_blank" rel="noopener">UBA climate cost €350/t (2026, in 2025 euros)</a> · <a href="https://www.umweltbundesamt.de/system/files/medien/384/bilder/dateien/4_Abb_Stromsektor-vermied-THG-Emi-EE_2026-05-15.pdf" target="_blank" rel="noopener">UBA avoided emissions, PV 2025</a> · <a href="https://www.umweltbundesamt.de/system/files/medien/384/bilder/dateien/5_Abb_Stromerzeugung-EE-Jahr-2025_2026-05-15.pdf" target="_blank" rel="noopener">UBA generation 2025</a></li>
-    <li>Firms: <a href="https://dealroom.co/companies/fluxco/" target="_blank" rel="noopener">FluxCo</a> · <a href="https://refound-site.pages.dev/" target="_blank" rel="noopener">Refound</a> · <a href="https://app.dealroom.co/companies/equiptra" target="_blank" rel="noopener">Equiptra</a> · <a href="https://www.zfk.de/redaktion/wynn-goethling" target="_blank" rel="noopener">Safe G Energy</a> · <a href="https://futurezone.at/b2b/sparox-wien-energie-startet-plattform-fuer-energie-ersatzteile/400614827" target="_blank" rel="noopener">Sparox</a> (2019, sponsored article) · <a href="https://www.hitachienergy.com/uk-ie/en/news-and-events/customer-stories/helping-helen-to-drive-finland-energy-transition-with-modernized-transformers" target="_blank" rel="noopener">Hitachi Energy/Helen</a> · <a href="https://transformer-technology.com/siemens-energy-breaks-ground-on-transformer-service-center-in-linz-austria/" target="_blank" rel="noopener">Siemens Energy Linz</a> · <a href="https://transformer-technology.com/zeppelin-rentals-expands-fleet-with-mobile-transformer-acquisition/" target="_blank" rel="noopener">Zeppelin/BEFRA</a> · <a href="https://www.dnv.com/services/power-grids/asset-technology/substation-equipment-assurance/" target="_blank" rel="noopener">DNV</a></li>
+    <li>Firms: <a href="https://dealroom.co/companies/fluxco/" target="_blank" rel="noopener">FluxCo</a> · <a href="https://surplusrecord.com/electrical-power/transformers-new-and-used/" target="_blank" rel="noopener">Surplus Record</a> · <a href="https://app.dealroom.co/companies/equiptra" target="_blank" rel="noopener">Equiptra</a> (Dealroom) · <a href="https://www.zfk.de/redaktion/wynn-goethling" target="_blank" rel="noopener">Safe G Energy</a> · <a href="https://futurezone.at/b2b/sparox-wien-energie-startet-plattform-fuer-energie-ersatzteile/400614827" target="_blank" rel="noopener">Sparox</a> (2019, sponsored article) · <a href="https://www.hitachienergy.com/uk-ie/en/news-and-events/customer-stories/helping-helen-to-drive-finland-energy-transition-with-modernized-transformers" target="_blank" rel="noopener">Hitachi Energy/Helen</a> · <a href="https://transformer-technology.com/siemens-energy-breaks-ground-on-transformer-service-center-in-linz-austria/" target="_blank" rel="noopener">Siemens Energy Linz</a> · <a href="https://transformer-technology.com/zeppelin-rentals-expands-fleet-with-mobile-transformer-acquisition/" target="_blank" rel="noopener">Zeppelin/BEFRA</a> · <a href="https://www.dnv.com/services/power-grids/asset-technology/substation-equipment-assurance/" target="_blank" rel="noopener">DNV</a></li>
   </ul>
   <h3>Method</h3>
   <p><b>Tender test:</b> EU tender portal TED (search API), CPV 31170000 and sub-codes, notices published 1 Jan 2023 to 6 Dec 2026, place of performance or buyer in Germany: 632 notices, about 378 tenders after merging awards, corrections and repeats. A free local model (Llama 3.1 8B, temperature 0) recorded which specification fields each notice states. A second AI model (Claude) checked a random sample of 50 against the text: on whether each of the seven specification fields is stated or not, the local model was right in 338 of 350 cases (97%). Its extracted values were less reliable (66% right; it sometimes copied an example from its prompt), so they are not used; only whether a field is present. The same second model checked all 10 full-specification tenders against their text. Notice text only; tender documents were not read. Framework status from TED's own field.</p>
